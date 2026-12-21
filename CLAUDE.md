@@ -24,7 +24,7 @@ This file guides AI to write/modify code and docs in this template. Focus on a c
 
 ## 项目专用信息
 
-入口 ↔ 节点图 ID 表、命令、编辑器侧待办、LuaUI 约定、`## Skills` 技能清单统一维护在 `AGENTS.md`（唯一来源，这里不重复）。
+入口 ↔ 节点图 ID 表、命令、编辑器侧待办、LuaUI 约定统一维护在 `AGENTS.md`（唯一来源，这里不重复）。
 
 ## Read First
 - `README.md`: complete usage flow, constraints, and global function cheat sheet.
