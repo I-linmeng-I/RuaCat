@@ -71,6 +71,12 @@ export default config
 
 `npm run typecheck` 同时检查节点图和 Lua（`gsts lua check` 做完整的 Lua 检查）。`npm run lint` 会自动对 `src/lua` 使用 Lua 的 ESLint 规则。
 
+### 本地模拟器
+
+运行 `npm run sim` 启动网页模拟器：存档预览为 `http://127.0.0.1:4400/`，编辑器为 `http://127.0.0.1:4400/editor`。首次启动会通过 `npx` 下载固定版本 `beyond-simulator-web@0.7.1`；按 `Ctrl+C` 停止服务。
+
+在编辑器中导入 `LuaUI/` 下的 `.lua` 文件进行试玩。模拟器存档保存在 `LuaUI/sim-workspace/`；Lua 文件修改后需在网页编辑器重新导入，存档使用的是导入时的脚本快照。`LuaUI/tools/beyond-simulator/` 是上游源码参考快照，不在此处构建，也不要为其中的文件创建游戏脚本映射。
+
 完整说明：https://gsts.moe/zh/doc/lua
 
 ## 编辑器边界
