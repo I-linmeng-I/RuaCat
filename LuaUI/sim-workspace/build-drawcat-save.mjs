@@ -162,6 +162,7 @@ const TPL_GROUND_BAR = 1073742105
 const TPL_TICK       = 1073742106
 const TPL_DRAW_SEG   = 1073742107
 const TPL_WHEEL      = 1073742108
+const TPL_STAIR      = 1073742109
 
 const clientTemplates = [
   // 猫头段（暖橙色 + 两只深色眼睛 + 小耳朵）
@@ -199,7 +200,9 @@ const clientTemplates = [
   // 绘制预览线段
   imageNode('tpl_draw_seg', '绘制线', TPL_DRAW_SEG, 7, { w: 20, h: 10, color: 0xff38bdf8 }),
   // 轮子指示（半透明深灰）
-  imageNode('tpl_wheel', '轮子', TPL_WHEEL, 8, { w: 22, h: 22, color: 0xff1f2937 })
+  imageNode('tpl_wheel', '轮子', TPL_WHEEL, 8, { w: 22, h: 22, color: 0xff1f2937 }),
+  // 场景阶梯块
+  imageNode('tpl_stair', '阶梯块', TPL_STAIR, 9, { w: 64, h: 28, color: 0xff64748b })
 ]
 
 // ===== 服务端控件树 =====

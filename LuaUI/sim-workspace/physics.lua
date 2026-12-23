@@ -49,6 +49,7 @@ local TPL_GROUND_BAR             = 1073742105
 local TPL_TICK                   = 1073742106
 local TPL_DRAW_SEG               = 1073742107
 local TPL_WHEEL                  = 1073742108
+local TPL_STAIR                  = 1073742109
 
 -- 画线与收缩参数
 local MIN_DRAW_DIST_PX           = 10     -- 采样最小间距（px）
@@ -63,6 +64,12 @@ local MAX_FRAME_DT               = 0.05
 -- 刻度桩
 local TICK_COUNT                 = 24
 local TICK_SPACING_U             = 1.0    -- 每 1 世界单位一个刻度
+
+-- 场景阶梯（用于测试与场景交互）
+local STAIR_COUNT                = 4
+local STAIR_START_X              = 2.0    -- 阶梯最左端世界 X
+local STAIR_STEP_W               = 0.8    -- 每级台阶宽度（世界单位）
+local STAIR_STEP_H               = 0.35   -- 每级台阶高度（世界单位）
 
 -- ===== 3. 状态 =====
 local STATE_IDLE       = 'IDLE'
@@ -103,6 +110,8 @@ local extendTimer   = 0
 local extendDur     = 0.3
 local extendAnchorX = 0
 local extendAnchorY = 0
+local extendOffsetX = 0
+local extendOffsetY = 0
 local extendUpperStart = baseUpperLen
 local extendUpperTarget = baseUpperLen
 local extendCurveX = {}
@@ -158,6 +167,7 @@ local linkViews     = {}
 local wheelViews    = {}
 local groundBar     = nil
 local tickViews     = {}
+local stairViews    = {}
 local drawSegViews  = {}
 
 -- ===== 4. 工具函数 =====
@@ -295,6 +305,15 @@ local function buildViews()
   groundBar:SetSizeDelta(CANVAS_W * 2, GROUND_HEIGHT)
   groundBar:SetAnchoredPosition(0, GROUND_SCREEN_Y - GROUND_HEIGHT * 0.5)
 
+  -- 场景阶梯
+  stairViews = {}
+  for i = 1, STAIR_COUNT do
+    local st = spawnTemplate(TPL_STAIR, parent, 'Stair_' .. i)
+    if st then
+      stairViews[i] = st
+    end
+  end
+
   -- 地面刻度桩（循环复用，表现无限长平面）
   tickViews = {}
   for i = 1, TICK_COUNT do
@@ -374,6 +393,23 @@ local function smoothDrawPoints(rawPts, count)
   return out, count
 end
 
+local function headCollides(x, y)
+  if y - BODY_RADIUS < 0 then return true end
+  for i = 1, STAIR_COUNT do
+    local x1 = STAIR_START_X + (i - 1) * STAIR_STEP_W
+    local x2 = x1 + STAIR_STEP_W
+    local y2 = i * STAIR_STEP_H
+    local nx = clamp(x, x1, x2)
+    local ny = clamp(y, 0, y2)
+    local dx = x - nx
+    local dy = y - ny
+    if dx * dx + dy * dy < BODY_RADIUS * BODY_RADIUS then
+      return true
+    end
+  end
+  return false
+end
+
 local function sampleExtendCurve(dist)
   if extendCurveCount < 2 then return 0, 0 end
   local d = clamp(dist, 0, extendCurveCum[extendCurveCount])
@@ -437,6 +473,8 @@ local function sampleCurveTargets()
   pendingRebound = false
   extendAnchorX = bodies[LOWER_BODY_COUNT].x
   extendAnchorY = bodies[LOWER_BODY_COUNT].y
+  extendOffsetX = 0
+  extendOffsetY = 0
   extendStartX = {}
   extendStartY = {}
   extendStartAngle = {}
@@ -548,16 +586,26 @@ local function bindInput()
 end
 
 -- ===== 8. 物理步进 =====
-local function rigidMinOffsetY(angle)
+local function surfaceYAt(x)
+  if x < STAIR_START_X then return 0 end
+  local idx = math.floor((x - STAIR_START_X) / STAIR_STEP_W) + 1
+  if idx < 1 or idx > STAIR_COUNT then return 0 end
+  return idx * STAIR_STEP_H
+end
+
+local function rigidPenetration(cx, cy, angle)
   local halfLen = SEGMENT_LENGTH * (BODY_COUNT - 1) * 0.5
+  local ca = math.cos(angle)
   local sa = math.sin(angle)
-  local minOffY = math.huge
+  local maxPen = -math.huge
   for i = 1, BODY_COUNT do
     local off = (i - 1) * SEGMENT_LENGTH - halfLen
-    local oy = off * sa
-    if oy < minOffY then minOffY = oy end
+    local bx = cx + ca * off
+    local by = cy + sa * off
+    local pen = (surfaceYAt(bx) + BODY_RADIUS) - by
+    if pen > maxPen then maxPen = pen end
   end
-  return minOffY
+  return maxPen
 end
 
 local function stepRigidBody(dt)
@@ -566,10 +614,10 @@ local function stepRigidBody(dt)
   rigidCenterY = rigidCenterY + rigidVy * dt
   rigidCenterX = rigidCenterX + rigidVx * dt
 
-  local minOffY = rigidMinOffsetY(rigidAngle)
+  local pen = rigidPenetration(rigidCenterX, rigidCenterY, rigidAngle)
   local grounded = false
-  if rigidCenterY + minOffY <= BODY_RADIUS then
-    rigidCenterY = BODY_RADIUS - minOffY
+  if pen >= 0 then
+    rigidCenterY = rigidCenterY + pen
     if rigidVy < 0 then rigidVy = 0 end
     grounded = true
     while rigidAngle > math.pi do rigidAngle = rigidAngle - 2 * math.pi end
@@ -591,8 +639,10 @@ local function stepRigidBody(dt)
       if rigidOmega < -RIGID_MAX_OMEGA then rigidOmega = -RIGID_MAX_OMEGA end
       rigidAngle = rigidAngle + rigidOmega * dt
     end
-    minOffY = rigidMinOffsetY(rigidAngle)
-    rigidCenterY = BODY_RADIUS - minOffY
+    local pen2 = rigidPenetration(rigidCenterX, rigidCenterY, rigidAngle)
+    if pen2 > 0 then
+      rigidCenterY = rigidCenterY + pen2
+    end
   end
 
   if grounded then
@@ -671,13 +721,15 @@ local function stepPhysics(dt)
     curSegLen = lerp(SEGMENT_LENGTH, targetSegLen, progress)
 
     -- 后两节保持不动，上半身以后身段为起点沿着绘制曲线逐步长出去
+    local prevHeadX = head.x
+    local prevHeadY = head.y
     local upperLen = lerp(extendUpperStart, extendUpperTarget, progress)
     local upperSegCount = BODY_COUNT - LOWER_BODY_COUNT
     for i = 1, BODY_COUNT do
       local b = bodies[i]
       if i <= LOWER_BODY_COUNT then
-        b.x = extendStartX[i]
-        b.y = extendStartY[i]
+        b.x = extendStartX[i] + extendOffsetX
+        b.y = math.max(BODY_RADIUS, extendStartY[i] + extendOffsetY)
       else
         local frac = (i - LOWER_BODY_COUNT) / upperSegCount
         local cx, cy = sampleExtendCurve(upperLen * frac)
@@ -686,6 +738,41 @@ local function stepPhysics(dt)
       end
       b.vx = 0
       b.vy = 0
+    end
+
+    -- 头碰到障碍时固定在碰撞点，身体受反向支撑力沿 -线段方向移动
+    if headCollides(head.x, head.y) then
+      local lo, hi = 0, 1
+      if headCollides(prevHeadX, prevHeadY) then
+        lo = 0
+        hi = 0
+      else
+        for _ = 1, 12 do
+          local mid = (lo + hi) * 0.5
+          local mx = lerp(prevHeadX, head.x, mid)
+          local my = lerp(prevHeadY, head.y, mid)
+          if headCollides(mx, my) then
+            hi = mid
+          else
+            lo = mid
+          end
+        end
+      end
+      local contactX = lerp(prevHeadX, head.x, lo)
+      local contactY = lerp(prevHeadY, head.y, lo)
+      local dx = contactX - head.x
+      local dy = contactY - head.y
+      for i = 1, BODY_COUNT do
+        bodies[i].x = bodies[i].x + dx
+        bodies[i].y = bodies[i].y + dy
+      end
+      for i = 1, LOWER_BODY_COUNT do
+        bodies[i].y = math.max(BODY_RADIUS, bodies[i].y)
+      end
+      extendAnchorX = extendAnchorX + dx
+      extendAnchorY = extendAnchorY + dy
+      extendOffsetX = extendOffsetX + dx
+      extendOffsetY = extendOffsetY + dy
     end
 
     if progress >= 1 then
@@ -871,6 +958,18 @@ local function renderScene()
     local strength = CONFIG.reboundStrength
     sxScale = 1 + SQUASH_AMOUNT_X * wave * decay * strength
     syScale = 1 - SQUASH_AMOUNT_Y * wave * decay * strength
+  end
+
+  -- 0) 场景阶梯
+  for i = 1, STAIR_COUNT do
+    local sv = stairViews[i]
+    if sv then
+      local wx = STAIR_START_X + (i - 0.5) * STAIR_STEP_W
+      local h = i * STAIR_STEP_H
+      local sx = worldToScreen(wx, 0)
+      sv:SetSizeDelta(STAIR_STEP_W * PPU, h * PPU)
+      sv:SetAnchoredPosition(sx, GROUND_SCREEN_Y + h * 0.5 * PPU)
+    end
   end
 
   -- 1) 地面刻度桩（按 camX 滚动回绕）
