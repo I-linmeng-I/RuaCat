@@ -22,14 +22,17 @@ local SQUASH_AMOUNT_Y            = 0.20
 local SQUASH_DURATION            = 0.35
 local SQUASH_FREQUENCY           = 18.0
 
--- ===== 1.1 可调手感参数（最小物理验证） =====
+-- ===== 1.1 可调手感参数（最小物理验证，对齐原版视频节奏） =====
 local CONFIG = {
-  extendSpeed = 2.0,          -- 生长速度：身体总长每秒增加多少（世界单位/秒）
-  shrinkSpeed = 1.6,          -- 收缩速度：收缩开始时的身体总长收缩速度（世界单位/秒）
-  shrinkAccel = 2.4,          -- 收缩加速度：越收缩越快（世界单位/秒²）
+  extendSpeed = 6.5,          -- 生长速度：身体总长每秒增加多少（世界单位/秒）
+  shrinkSpeed = 5.5,          -- 收缩速度：收缩开始时的身体总长收缩速度（世界单位/秒）
+  shrinkAccel = 18.0,         -- 收缩加速度：越收缩越快（世界单位/秒²）
   reboundStrength = 1.0,      -- 收缩回弹力度：压扁弹动幅度倍率（0 = 关闭回弹）
-  turnDuration = 0.5,         -- 转向时间：伸长前上半身转到曲线方向所需时间（秒）
-  shrinkAlignDuration = 0.45  -- 收缩前归位时间：尾段和后身段转回线段起点方向所需时间（秒）
+  turnDuration = 0.06,        -- 转向时间：极短过渡，避免松手后卡在原地（秒）
+  shrinkAlignDuration = 0.05, -- 收缩前归位时间：极短过渡（秒）
+  extendMomentumCarry = 0.35, -- 伸长→收缩时保留的动量倍率（用于向上甩飞/腾空）
+  shrinkMomentumCarry = 0.55, -- 收缩完成时保留给刚体的线速度倍率
+  gravityTipTorque = 18.0     -- 倒立/倾斜时的重力倾覆力矩（sin(angle) 物理倒下）
 }
 
 -- ===== 2. 渲染与场景常量（模拟器专用，单位：px） =====
@@ -55,8 +58,10 @@ local TPL_STAIR                  = 1073742109
 local MIN_DRAW_DIST_PX           = 10     -- 采样最小间距（px）
 local MAX_DRAW_POINTS            = 48     -- 预览线最大段数
 local MAX_EXTEND_FACTOR          = 4.5    -- 最大延长倍率（相对基础总长）
-local HOLD_AFTER_EXTEND          = 0.32   -- 延长到位后短暂停留再收缩（s）
+local HOLD_AFTER_EXTEND          = 0.14   -- 延长到位后短暂停留再收缩（s）
 local LOWER_BODY_COUNT          = 2      -- 固定不动的后两节（尾段 + 后身段）
+local BODY_FILL_MAX              = 36     -- 沿绘制曲线填充的身体小段池上限（消除 3 段拉伸折角）
+local BODY_FILL_STEP_U           = 0.14   -- 每段填充间距（世界单位，约 11px）
 local CONSTRAINT_ITERS           = 6      -- 距离约束迭代次数
 local FIXED_DT                   = 1 / 60
 local MAX_FRAME_DT               = 0.05
@@ -118,6 +123,8 @@ local extendCurveX = {}
 local extendCurveY = {}
 local extendCurveCum = {}
 local extendCurveCount = 0
+local extendStartTanX = 1
+local extendStartTanY = 0
 local extendStartX  = {}
 local extendStartY  = {}
 local extendStartAngle = {}
@@ -139,9 +146,25 @@ local shortenDirY = 0
 local shortenHeadAngle = 0
 local shortenStartX = {}
 local shortenStartY = {}
+local curBodySBack  = -SEGMENT_LENGTH
+local curBodySFront = SEGMENT_LENGTH * (BODY_COUNT - LOWER_BODY_COUNT)
+local shortenTailCursor = 0
+local shortenMaxTailCursor = 0
+local shortenS3Start = 0
 local holdTimer     = 0
 local squashTimer   = 0
 local pendingRebound = false
+
+-- 动量追踪（用于伸长/收缩结束时自然抛出、翻滚、倒立）
+local prevComX      = 0
+local prevComY      = 0
+local prevBodyAng   = 0
+local trackVx       = 0
+local trackVy       = 0
+local trackOmega    = 0
+local keepDrawLine  = false
+local drawPtsKeep   = {}
+local drawCountKeep = 0
 
 -- 落地刚体状态（整条身体按一根刚性杆处理）
 local rigidAngle    = 0
@@ -163,7 +186,7 @@ local inputArea     = nil
 local resetBtn      = nil
 local statusText    = nil
 local bodyViews     = {}
-local linkViews     = {}
+local fillViews     = {}
 local wheelViews    = {}
 local groundBar     = nil
 local tickViews     = {}
@@ -288,6 +311,15 @@ local function resetCat()
   end
   rigidCenterX = sx / BODY_COUNT
   rigidCenterY = sy / BODY_COUNT
+  prevComX = rigidCenterX
+  prevComY = rigidCenterY
+  prevBodyAng = 0
+  trackVx = 0
+  trackVy = 0
+  trackOmega = 0
+  keepDrawLine = false
+  drawPtsKeep = {}
+  drawCountKeep = 0
   lastDrawLen = 0
   drawPtsPx = {}
   drawCount = 0
@@ -333,12 +365,13 @@ local function buildViews()
     end
   end
 
-  -- 猫身连接条（画在节点下面）
-  linkViews = {}
-  for i = 1, BODY_COUNT - 1 do
-    local lk = spawnTemplate(TPL_LINK, parent, 'CatLink_' .. i)
+  -- 猫身曲线填充小段池（画在节点下面：用密集小段填满整条绘制曲线，不靠 3 段长条硬拉）
+  fillViews = {}
+  for i = 1, BODY_FILL_MAX do
+    local lk = spawnTemplate(TPL_LINK, parent, 'CatFill_' .. i)
     if lk then
-      linkViews[i] = lk
+      lk:SetVisible(false)
+      fillViews[i] = lk
     end
   end
 
@@ -367,7 +400,7 @@ local function buildViews()
   end
 
   built = true
-  print('[DrawCat] buildViews 完成：bodies=' .. #bodyViews .. ' links=' .. #linkViews .. ' ticks=' .. #tickViews)
+  print('[DrawCat] buildViews 完成：bodies=' .. #bodyViews .. ' fill=' .. #fillViews .. ' ticks=' .. #tickViews)
   return true
 end
 
@@ -427,6 +460,16 @@ local function sampleExtendCurve(dist)
     lerp(extendCurveY[segIdx - 1], extendCurveY[segIdx], t)
 end
 
+-- 支持负弧长沿曲线起点切线向后外推（用于尾段沿着画出线段滑入曲线）
+local function sampleExtendCurveWithLead(dist)
+  if extendCurveCount < 2 then return 0, 0 end
+  if dist < 0 then
+    return extendCurveX[1] + extendStartTanX * dist,
+      extendCurveY[1] + extendStartTanY * dist
+  end
+  return sampleExtendCurve(dist)
+end
+
 local function sampleCurveTargets()
   if drawCount < 2 then return false end
   local pts, count = smoothDrawPoints(drawPtsPx, drawCount)
@@ -465,12 +508,29 @@ local function sampleCurveTargets()
   extendUpperTarget = desiredUpperU
   targetSegLen = desiredTotalU / (BODY_COUNT - 1)
 
-  -- 线性匀速增长：按增加的总长度计算耗时，避免弹簧式缓动
+  -- 线性匀速增长：按增加的总长度计算耗时（更快、更干脆）
   local addedLen = desiredTotalU - baseTotalLen
-  extendDur = clamp(addedLen / CONFIG.extendSpeed, 0.25, 4.0)
+  extendDur = clamp(addedLen / CONFIG.extendSpeed, 0.12, 0.85)
   extendTimer = 0
   holdTimer = 0
   pendingRebound = false
+  keepDrawLine = true
+  drawPtsKeep = {}
+  drawCountKeep = drawCount
+  for i = 1, drawCount do
+    drawPtsKeep[i] = { x = drawPtsPx[i].x, y = drawPtsPx[i].y }
+  end
+  trackVx = 0
+  trackVy = 0
+  trackOmega = 0
+  local csx, csy = 0, 0
+  for i = 1, BODY_COUNT do
+    csx = csx + bodies[i].x
+    csy = csy + bodies[i].y
+  end
+  prevComX = csx / BODY_COUNT
+  prevComY = csy / BODY_COUNT
+  prevBodyAng = math.atan(bodies[BODY_COUNT].y - bodies[1].y, bodies[BODY_COUNT].x - bodies[1].x)
   extendAnchorX = bodies[LOWER_BODY_COUNT].x
   extendAnchorY = bodies[LOWER_BODY_COUNT].y
   extendOffsetX = 0
@@ -490,10 +550,16 @@ local function sampleCurveTargets()
 
   -- 转向阶段：先把上半身转到曲线起始切线方向，转向完成前不开始伸长
   local curveStartAngle = 0
+  extendStartTanX = 1
+  extendStartTanY = 0
   for i = 2, extendCurveCount do
     local dx = extendCurveX[i] - extendCurveX[1]
     local dy = extendCurveY[i] - extendCurveY[1]
-    if dx * dx + dy * dy > 0.000001 then
+    local d2 = dx * dx + dy * dy
+    if d2 > 0.000001 then
+      local dlen = math.sqrt(d2)
+      extendStartTanX = dx / dlen
+      extendStartTanY = dy / dlen
       curveStartAngle = math.atan(dy, dx) * 180 / math.pi
       break
     end
@@ -513,11 +579,24 @@ local function sampleCurveTargets()
   return true
 end
 
--- ===== 7. 输入事件 =====
+local function sampleCurveTangentDeg(dist)
+  local eps = 0.04
+  local x1, y1 = sampleExtendCurveWithLead(dist - eps)
+  local x2, y2 = sampleExtendCurveWithLead(dist + eps)
+  local dx = x2 - x1
+  local dy = y2 - y1
+  if dx * dx + dy * dy < 0.000001 then
+    return math.atan(extendStartTanY, extendStartTanX) * 180 / math.pi
+  end
+  return math.atan(dy, dx) * 180 / math.pi
+end
 local function onPointerDown(eventData)
   if not built then return end
   isPointerDown = true
   state = STATE_DRAWING
+  keepDrawLine = false
+  drawPtsKeep = {}
+  drawCountKeep = 0
   local ux, uy = eventData:GetUIPos()
   local cx, cy = uiPosToCentered(ux, uy)
   drawPtsPx = { { x = cx, y = cy } }
@@ -610,38 +689,112 @@ end
 
 local function stepRigidBody(dt)
   local halfLen = SEGMENT_LENGTH * (BODY_COUNT - 1) * 0.5
-  rigidVy = rigidVy - (GRAVITY * CAT_GRAVITY_SCALE) * dt
-  rigidCenterY = rigidCenterY + rigidVy * dt
-  rigidCenterX = rigidCenterX + rigidVx * dt
+  local g = GRAVITY * CAT_GRAVITY_SCALE
+  local totalMass = BODY_COUNT * BODY_MASS
+  local invMass = 1 / totalMass
+  local inertia = 0
+  for i = 1, BODY_COUNT do
+    local r = (i - 1) * SEGMENT_LENGTH - halfLen
+    inertia = inertia + BODY_MASS * r * r
+  end
+  local invInertia = 1 / inertia
 
-  local pen = rigidPenetration(rigidCenterX, rigidCenterY, rigidAngle)
-  local grounded = false
-  if pen >= 0 then
-    rigidCenterY = rigidCenterY + pen
-    if rigidVy < 0 then rigidVy = 0 end
-    grounded = true
-    while rigidAngle > math.pi do rigidAngle = rigidAngle - 2 * math.pi end
-    while rigidAngle <= -math.pi do rigidAngle = rigidAngle + 2 * math.pi end
-    local target = 0
-    if rigidAngle > math.pi * 0.5 then
-      target = math.pi
-    elseif rigidAngle < -math.pi * 0.5 then
-      target = -math.pi
+  -- 1) 重力与自由积分
+  rigidVy = rigidVy - g * dt
+  rigidCenterX = rigidCenterX + rigidVx * dt
+  rigidCenterY = rigidCenterY + rigidVy * dt
+  rigidAngle = rigidAngle + rigidOmega * dt
+  while rigidAngle > math.pi do rigidAngle = rigidAngle - 2 * math.pi end
+  while rigidAngle <= -math.pi do rigidAngle = rigidAngle + 2 * math.pi end
+
+  -- 2) 用 4 个质点逐一检测局部支撑（重心在刚体中心，支撑只在一侧时自动产生力矩旋转）
+  local ca = math.cos(rigidAngle)
+  local sa = math.sin(rigidAngle)
+  local maxPen = 0
+  local contactCount = 0
+  local minRx = math.huge
+  local maxRx = -math.huge
+  local preVy = rigidVy
+
+  for i = 1, BODY_COUNT do
+    local off = (i - 1) * SEGMENT_LENGTH - halfLen
+    local rx = ca * off
+    local ry = sa * off
+    local bx = rigidCenterX + rx
+    local by = rigidCenterY + ry
+    local pen = (surfaceYAt(bx) + BODY_RADIUS) - by
+    if pen > 0 then
+      contactCount = contactCount + 1
+      if pen > maxPen then maxPen = pen end
+      if rx < minRx then minRx = rx end
+      if rx > maxRx then maxRx = rx end
+
+      -- 刚体局部接触点冲量：只对落地的这一侧施加上推力，自然带出旋转角速度
+      local pointVy = rigidVy + rigidOmega * rx
+      if pointVy < 0 then
+        local denom = invMass + rx * rx * invInertia
+        local jn = -pointVy / denom
+        rigidVy = rigidVy + jn * invMass
+        rigidOmega = rigidOmega + rx * jn * invInertia
+      end
     end
-    local delta = target - rigidAngle
-    if math.abs(delta) < 0.006 and math.abs(rigidOmega) < 0.15 then
-      rigidAngle = target
-      rigidOmega = 0
+  end
+
+  local grounded = (contactCount > 0)
+  if grounded then
+    -- 位置修正（抬出地面）
+    rigidCenterY = rigidCenterY + maxPen
+    if preVy < -1.8 then
+      squashTimer = SQUASH_DURATION
+    end
+
+    -- 接地水平摩擦
+    rigidVx = rigidVx * clamp(1 - 7.0 * dt, 0, 1)
+
+    -- 重心与支撑区间判断：
+    -- 支撑点都在重心右侧 (minRx > 0) → 支撑力臂为正 → 逆时针旋转，左边往下掉
+    -- 支撑点都在重心左侧 (maxRx < 0) → 支撑力臂为负 → 顺时针旋转，右边往下掉
+    -- 重心落在支撑区间内 (minRx <= 0 <= maxRx) → 平衡稳定
+    local supportRx = 0
+    if minRx > 0.001 then
+      supportRx = minRx
+    elseif maxRx < -0.001 then
+      supportRx = maxRx
+    end
+
+    if supportRx ~= 0 then
+      local torque = supportRx * totalMass * g
+      rigidOmega = rigidOmega + torque * invInertia * dt
+      rigidOmega = rigidOmega * clamp(1 - 2.2 * dt, 0, 1)
     else
-      rigidOmega = rigidOmega + delta * RIGID_TIP_STIFFNESS * dt
-      rigidOmega = rigidOmega * clamp(1 - RIGID_TIP_DAMPING * dt, 0, 1)
-      if rigidOmega > RIGID_MAX_OMEGA then rigidOmega = RIGID_MAX_OMEGA end
-      if rigidOmega < -RIGID_MAX_OMEGA then rigidOmega = -RIGID_MAX_OMEGA end
-      rigidAngle = rigidAngle + rigidOmega * dt
+      -- 两端都有支撑：阻尼稳住
+      rigidOmega = rigidOmega * clamp(1 - 10.0 * dt, 0, 1)
+      if math.abs(rigidOmega) < 0.08 then
+        rigidOmega = 0
+      end
     end
+
+    if rigidOmega > RIGID_MAX_OMEGA then rigidOmega = RIGID_MAX_OMEGA end
+    if rigidOmega < -RIGID_MAX_OMEGA then rigidOmega = -RIGID_MAX_OMEGA end
+
+    -- 再次兜底修正穿透
     local pen2 = rigidPenetration(rigidCenterX, rigidCenterY, rigidAngle)
     if pen2 > 0 then
       rigidCenterY = rigidCenterY + pen2
+    end
+  else
+    -- 空中无支撑：仅轻微空气阻尼
+    rigidOmega = rigidOmega * clamp(1 - 0.5 * dt, 0, 1)
+    rigidVx = rigidVx * clamp(1 - 0.2 * dt, 0, 1)
+  end
+
+  -- 阶梯侧面简单挡墙
+  if rigidVx > 0 and rigidCenterY < STAIR_COUNT * STAIR_STEP_H then
+    local headOff = halfLen * math.cos(rigidAngle)
+    local hx = rigidCenterX + math.max(0, headOff)
+    local nextGround = surfaceYAt(hx)
+    if nextGround > rigidCenterY - BODY_RADIUS + 0.08 then
+      rigidVx = 0
     end
   end
 
@@ -655,8 +808,8 @@ local function stepRigidBody(dt)
     isGroundedAny = false
   end
 
-  local ca = math.cos(rigidAngle)
-  local sa = math.sin(rigidAngle)
+  ca = math.cos(rigidAngle)
+  sa = math.sin(rigidAngle)
   local speedSum = 0
   for i = 1, BODY_COUNT do
     local b = bodies[i]
@@ -724,6 +877,8 @@ local function stepPhysics(dt)
     local prevHeadX = head.x
     local prevHeadY = head.y
     local upperLen = lerp(extendUpperStart, extendUpperTarget, progress)
+    curBodySBack = -SEGMENT_LENGTH
+    curBodySFront = upperLen
     local upperSegCount = BODY_COUNT - LOWER_BODY_COUNT
     for i = 1, BODY_COUNT do
       local b = bodies[i]
@@ -778,6 +933,8 @@ local function stepPhysics(dt)
     if progress >= 1 then
       state = STATE_HOLDING
       holdTimer = 0
+      curBodySBack = -SEGMENT_LENGTH
+      curBodySFront = extendUpperTarget
     end
 
   elseif state == STATE_HOLDING then
@@ -791,8 +948,8 @@ local function stepPhysics(dt)
       shortenAnchorX = head.x
       shortenAnchorY = head.y
       local rootBody = bodies[LOWER_BODY_COUNT]
-      local fdx = head.x - rootBody.x
-      local fdy = head.y - rootBody.y
+      local fdx = extendStartTanX
+      local fdy = extendStartTanY
       local flen = math.sqrt(fdx * fdx + fdy * fdy)
       if flen < 0.0001 then
         fdx, fdy, flen = 1, 0, 1
@@ -818,10 +975,10 @@ local function stepPhysics(dt)
         alignTargetX[i] = alignStartX[i]
         alignTargetY[i] = alignStartY[i]
       end
-      alignTargetX[LOWER_BODY_COUNT] = rootBody.x
-      alignTargetY[LOWER_BODY_COUNT] = rootBody.y
-      alignTargetX[1] = rootBody.x + shortenDirX * SEGMENT_LENGTH
-      alignTargetY[1] = rootBody.y + shortenDirY * SEGMENT_LENGTH
+      alignTargetX[LOWER_BODY_COUNT] = extendAnchorX
+      alignTargetY[LOWER_BODY_COUNT] = extendAnchorY
+      alignTargetX[1] = extendAnchorX + shortenDirX * SEGMENT_LENGTH
+      alignTargetY[1] = extendAnchorY + shortenDirY * SEGMENT_LENGTH
     end
 
   elseif state == STATE_ALIGNING then
@@ -862,38 +1019,67 @@ local function stepPhysics(dt)
         shortenStartX[i] = bodies[i].x
         shortenStartY[i] = bodies[i].y
       end
+      -- 尾部游标从曲线起点 0 沿着画出的线段往前爬，直到追到距离头段 baseUpperLen 处
+      shortenTailCursor = 0
+      shortenMaxTailCursor = math.max(0, extendUpperTarget - baseUpperLen)
+      shortenS3Start = extendUpperTarget * 0.5
     end
 
   elseif state == STATE_SHORTENING then
     shortenTimer = shortenTimer + dt
     shrinkSpeedCur = shrinkSpeedCur + CONFIG.shrinkAccel * dt
-    curSegLen = curSegLen - shrinkSpeedCur * dt / (BODY_COUNT - 1)
-    local progress = 1
-    if shortenSegLen > SEGMENT_LENGTH then
-      progress = clamp((shortenSegLen - curSegLen) / (shortenSegLen - SEGMENT_LENGTH), 0, 1)
-    end
-    local shrinkDone = curSegLen <= SEGMENT_LENGTH
+    shortenTailCursor = shortenTailCursor + shrinkSpeedCur * dt
+    local shrinkDone = shortenTailCursor >= shortenMaxTailCursor
     if shrinkDone then
-      curSegLen = SEGMENT_LENGTH
-      progress = 1
+      shortenTailCursor = shortenMaxTailCursor
     end
 
-    -- 头段固定不动不转，其余各段沿绘制线段方向旋转收缩
-    for i = 1, BODY_COUNT do
-      local b = bodies[i]
-      local finalX = shortenAnchorX + shortenDirX * (BODY_COUNT - i) * SEGMENT_LENGTH
-      local finalY = shortenAnchorY + shortenDirY * (BODY_COUNT - i) * SEGMENT_LENGTH
-      b.x = lerp(shortenStartX[i], finalX, progress)
-      b.y = lerp(shortenStartY[i], finalY, progress)
-      b.vx = 0
-      b.vy = 0
+    -- 更新 HUD 显示用的当前平均段长
+    local remainTotalLen = (extendUpperTarget - shortenTailCursor) + fixedLowerLen
+    curSegLen = math.max(SEGMENT_LENGTH, remainTotalLen / (BODY_COUNT - 1))
+
+    -- 收缩与伸长对称：头段与前半身先停在曲线上不动，尾部和后身段沿着画出的线段一点点往前爬回来，
+    -- 追到前身段附近（距离 <= SEGMENT_LENGTH）时再顺着曲线一起收拢到头段后方
+    curBodySBack = shortenTailCursor - SEGMENT_LENGTH
+    curBodySFront = extendUpperTarget
+    if extendCurveCount >= 2 then
+      local s1 = shortenTailCursor - SEGMENT_LENGTH
+      local s2 = shortenTailCursor
+      local s3 = math.max(shortenS3Start, shortenTailCursor + SEGMENT_LENGTH)
+      local sList = { s1, s2, s3 }
+      for i = 1, BODY_COUNT - 1 do
+        local b = bodies[i]
+        local cx, cy = sampleExtendCurveWithLead(sList[i])
+        b.x = extendAnchorX + cx
+        b.y = math.max(BODY_RADIUS, extendAnchorY + cy)
+        b.vx = 0
+        b.vy = 0
+      end
+    else
+      local progress = 1
+      if shortenMaxTailCursor > 0.0001 then
+        progress = clamp(shortenTailCursor / shortenMaxTailCursor, 0, 1)
+      end
+      for i = 1, BODY_COUNT - 1 do
+        local b = bodies[i]
+        local finalX = shortenAnchorX + shortenDirX * (BODY_COUNT - i) * SEGMENT_LENGTH
+        local finalY = shortenAnchorY + shortenDirY * (BODY_COUNT - i) * SEGMENT_LENGTH
+        b.x = lerp(shortenStartX[i], finalX, progress)
+        b.y = lerp(shortenStartY[i], finalY, progress)
+        b.vx = 0
+        b.vy = 0
+      end
     end
     head.x = shortenAnchorX
     head.y = shortenAnchorY
+    head.vx = 0
+    head.vy = 0
 
     if shrinkDone then
+      curSegLen = SEGMENT_LENGTH
       state = STATE_IDLE
       pendingRebound = true
+      keepDrawLine = false
       local sx, sy = 0, 0
       for i = 1, BODY_COUNT do
         sx = sx + bodies[i].x
@@ -901,7 +1087,8 @@ local function stepPhysics(dt)
       end
       rigidCenterX = sx / BODY_COUNT
       rigidCenterY = sy / BODY_COUNT
-      rigidAngle = math.atan(-shortenDirY, -shortenDirX)
+      rigidAngle = math.atan(head.y - bodies[1].y, head.x - bodies[1].x)
+      -- 原游戏收缩后无惯性：速度与角速度清零，原地下落
       rigidVx = 0
       rigidVy = 0
       rigidOmega = 0
@@ -913,13 +1100,37 @@ local function stepPhysics(dt)
   end
 
   local kinematic = wasTurning or wasExtending or wasAligning or wasShortening
-    or state == STATE_TURNING or state == STATE_ALIGNING or state == STATE_HOLDING or state == STATE_SHORTENING
+    or state == STATE_TURNING or state == STATE_EXTENDING or state == STATE_ALIGNING or state == STATE_HOLDING or state == STATE_SHORTENING
 
   if not kinematic then
     -- IDLE / DRAWING：整条身体按一根刚体杆落地，不分段弯曲
     stepRigidBody(dt)
   else
-    lastSpeed = 0
+    -- 运动学阶段实时追踪质心线速度与角速度，供收缩结束时继承动量
+    local csx, csy = 0, 0
+    for i = 1, BODY_COUNT do
+      csx = csx + bodies[i].x
+      csy = csy + bodies[i].y
+    end
+    local comX = csx / BODY_COUNT
+    local comY = csy / BODY_COUNT
+    local bodyAng = math.atan(bodies[BODY_COUNT].y - bodies[1].y, bodies[BODY_COUNT].x - bodies[1].x)
+    local dAng = bodyAng - prevBodyAng
+    while dAng > math.pi do dAng = dAng - 2 * math.pi end
+    while dAng < -math.pi do dAng = dAng + 2 * math.pi end
+    if dt > 0.0001 then
+      local instVx = (comX - prevComX) / dt
+      local instVy = (comY - prevComY) / dt
+      local instOmega = dAng / dt
+      local blend = (state == STATE_EXTENDING) and CONFIG.extendMomentumCarry or 0.45
+      trackVx = lerp(trackVx, instVx, blend)
+      trackVy = lerp(trackVy, instVy, blend)
+      trackOmega = lerp(trackOmega, instOmega, 0.35)
+    end
+    prevComX = comX
+    prevComY = comY
+    prevBodyAng = bodyAng
+    lastSpeed = math.sqrt(trackVx * trackVx + trackVy * trackVy)
     isGroundedAny = false
   end
 
@@ -986,13 +1197,22 @@ local function renderScene()
     end
   end
 
-  -- 2) 预览画线（仅 DRAWING 阶段显示）
+  -- 2) 预览画线（绘制中 + 伸长/停留/收缩期间保留显示，收缩完清除，与视频一致）
+  local showPts = nil
+  local showCount = 0
+  if state == STATE_DRAWING then
+    showPts = drawPtsPx
+    showCount = drawCount
+  elseif keepDrawLine and drawCountKeep >= 2 then
+    showPts = drawPtsKeep
+    showCount = drawCountKeep
+  end
   for i = 1, MAX_DRAW_POINTS do
     local sv = drawSegViews[i]
     if sv then
-      if state == STATE_DRAWING and i < drawCount then
-        local p1 = drawPtsPx[i]
-        local p2 = drawPtsPx[i + 1]
+      if showPts and i < showCount then
+        local p1 = showPts[i]
+        local p2 = showPts[i + 1]
         local dx = p2.x - p1.x
         local dy = p2.y - p1.y
         local len = math.sqrt(dx * dx + dy * dy)
@@ -1007,22 +1227,66 @@ local function renderScene()
     end
   end
 
-  -- 3) 猫身连接条
-  for i = 1, BODY_COUNT - 1 do
-    local lv = linkViews[i]
-    if lv then
-      local a = bodies[i]
-      local b = bodies[i + 1]
-      local ax, ay = worldToScreen(a.x, a.y)
-      local bx, by = worldToScreen(b.x, b.y)
-      local dx = bx - ax
-      local dy = by - ay
-      local len = math.sqrt(dx * dx + dy * dy)
-      local angDeg = math.atan(dy, dx) * 180 / math.pi
-      lv:SetAnchoredPosition((ax + bx) * 0.5, (ay + by) * 0.5)
-      lv:SetSizeDelta(math.max(10, len), 30 * syScale)
-      lv:SetLocalRotation(0, 0, angDeg)
+  -- 3) 猫身填充渲染：伸长/停留/收缩期间沿着绘制曲线密集填充等距小段，真正贴合画出的线段！
+  local useCurveFill = extendCurveCount >= 2 and (
+    state == STATE_EXTENDING or state == STATE_HOLDING or state == STATE_ALIGNING or state == STATE_SHORTENING
+  )
+  local usedFill = 0
+  if useCurveFill then
+    local sStart = curBodySBack
+    local sEnd = curBodySFront
+    local span = math.max(0.05, sEnd - sStart)
+    local segCount = math.max(1, math.min(BODY_FILL_MAX, math.ceil(span / BODY_FILL_STEP_U)))
+    local step = span / segCount
+    for k = 1, segCount do
+      local fv = fillViews[k]
+      if fv then
+        local a0 = sStart + (k - 1) * step
+        local a1 = sStart + k * step
+        local cx0, cy0 = sampleExtendCurveWithLead(a0)
+        local cx1, cy1 = sampleExtendCurveWithLead(a1)
+        local wx0 = extendAnchorX + cx0
+        local wy0 = math.max(BODY_RADIUS, extendAnchorY + cy0)
+        local wx1 = extendAnchorX + cx1
+        local wy1 = math.max(BODY_RADIUS, extendAnchorY + cy1)
+        local ax, ay = worldToScreen(wx0, wy0)
+        local bx, by = worldToScreen(wx1, wy1)
+        local dx = bx - ax
+        local dy = by - ay
+        local len = math.sqrt(dx * dx + dy * dy)
+        local angDeg = math.atan(dy, dx) * 180 / math.pi
+        fv:SetVisible(true)
+        fv:SetAnchoredPosition((ax + bx) * 0.5, (ay + by) * 0.5)
+        -- 适当重叠 +12px，确保弯道处无缝隙
+        fv:SetSizeDelta(math.max(14, len + 12), 32 * syScale)
+        fv:SetLocalRotation(0, 0, angDeg)
+      end
     end
+    usedFill = segCount
+  else
+    -- IDLE / DRAWING / TURNING：只用 3 段连接 4 个刚体节点
+    for i = 1, BODY_COUNT - 1 do
+      local fv = fillViews[i]
+      if fv then
+        local a = bodies[i]
+        local b = bodies[i + 1]
+        local ax, ay = worldToScreen(a.x, a.y)
+        local bx, by = worldToScreen(b.x, b.y)
+        local dx = bx - ax
+        local dy = by - ay
+        local len = math.sqrt(dx * dx + dy * dy)
+        local angDeg = math.atan(dy, dx) * 180 / math.pi
+        fv:SetVisible(true)
+        fv:SetAnchoredPosition((ax + bx) * 0.5, (ay + by) * 0.5)
+        fv:SetSizeDelta(math.max(12, len + 6), 32 * syScale)
+        fv:SetLocalRotation(0, 0, angDeg)
+      end
+    end
+    usedFill = BODY_COUNT - 1
+  end
+  for k = usedFill + 1, BODY_FILL_MAX do
+    local fv = fillViews[k]
+    if fv then fv:SetVisible(false) end
   end
 
   -- 4) 轮子（跟在尾段与头段底部）
@@ -1044,7 +1308,11 @@ local function renderScene()
       local b = bodies[i]
       local bx, by = worldToScreen(b.x, b.y)
       local ang = 0
-      if i == BODY_COUNT and (state == STATE_ALIGNING or state == STATE_SHORTENING) then
+      if useCurveFill and i == BODY_COUNT then
+        ang = sampleCurveTangentDeg(curBodySFront)
+      elseif useCurveFill and i == 1 then
+        ang = sampleCurveTangentDeg(curBodySBack)
+      elseif i == BODY_COUNT and (state == STATE_ALIGNING or state == STATE_SHORTENING) then
         ang = shortenHeadAngle
       elseif i <= LOWER_BODY_COUNT and state == STATE_ALIGNING then
         ang = lerp(alignStartAngle[i] or shrinkForwardAngle, shrinkForwardAngle, alignT)
