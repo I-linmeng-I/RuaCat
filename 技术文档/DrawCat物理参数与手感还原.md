@@ -97,11 +97,32 @@ waterSoundStableDuration      0.1
 | 文件 | 说明 |
 | --- | --- |
 | `physics.lua` | 纯 Lua 2D 物理模拟（无引擎物理）：4 段刚体 + 距离约束 + 线段碰撞 |
-| `drawcat-physics.json` | 模拟器存档（`qxqy-simulator-save` v4），含全屏 cursor + 模板 + 脚本 |
-| `../../tools/drawcat-ref/gen_scene.py` | 存档生成器，改完 Lua 重跑即可同步 |
+| `drawcat-physics.save.json` | 模拟器存档（`qxqy-simulator-save` v4），含全屏 cursor + 模板 + 脚本 |
+| `build-drawcat-save.mjs` | 存档生成器，改完 Lua 重跑即可同步 |
 
 场景参数取自上表的数值：`GRAVITY 9.81 × CAT_GRAVITY_SCALE 1.7`、`BODY_COUNT 4`、
 `SEGMENT_LENGTH 0.5`、`MAX_VELOCITY_CHANGE 5.0`、`COYOTE_TIME 0.15`、`ANGLE_RETURN 2.0`。
+
+### 最小物理验证的延长 / 收缩规则
+
+`physics.lua` 顶部 `CONFIG` 表集中放置可调手感参数：
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `extendSpeed` | `2.0` | 生长速度：身体总长每秒增加多少（世界单位/秒） |
+| `shrinkSpeed` | `1.6` | 收缩初速度：开始收缩时的总长收缩速度（世界单位/秒） |
+| `shrinkAccel` | `2.4` | 收缩加速度：越收缩越快（世界单位/秒²） |
+| `reboundStrength` | `1.0` | 收缩回弹力度：压扁弹动幅度倍率（`0` 关闭回弹） |
+| `turnDuration` | `0.5` | 转向时间：伸长前上半身从当前朝向转到曲线起始方向所需时间（秒） |
+| `shrinkAlignDuration` | `0.45` | 收缩前归位时间：尾段和后身段转到线段起点方向所需时间（秒） |
+
+- **转向**：伸长前先进入 `TURNING` 状态，上半身绕后身段（第 2 节）从当前朝向转到曲线起始切线方向；转向完成前不开始伸长，`CONFIG.turnDuration` 调慢也只是转向更慢、不会先延长。
+- **延长**：身体后两节（尾段 + 后身段，`LOWER_BODY_COUNT = 2`）位置固定且不旋转；以后身段（第 2 节）为曲线起点，把绘制曲线映射到世界坐标，上半身（前身段 + 头段）按 `CONFIG.extendSpeed` 匀速沿曲线逐步长出去，每帧都落在曲线上，不做「先朝前伸长再拟合线段」的插值；延长期间镜头锁定。
+- **停留**：延长到位后保持 `HOLD_AFTER_EXTEND = 0.32 s`，姿态不动。
+- **收缩前归位**：进入 `ALIGNING` 状态，尾段和后身段在 `CONFIG.shrinkAlignDuration` 内转并移动到线段起点的位置与方向；期间头部和上半身固定。
+- **收缩**：头段位置固定且不旋转；总长以 `CONFIG.shrinkSpeed` 为初速、`CONFIG.shrinkAccel` 为加速度（越收缩越快）缩回基础长度；后段与后身段沿绘制线段方向旋转收拢，不会被强制拉成横向，收缩期间镜头锁定。
+- **落地**：整条身体按一根刚性杆（纯刚体）处理，收缩后的朝向直接带入落地；落地后保持直线、像铁柱一样整体倒向地面，不会分段弯曲或局部倒下。
+- **回弹**：收缩完成后按 `CONFIG.reboundStrength` 触发压扁回弹（`SQUASH_DURATION = 0.35 s`）；若收缩结束时还在空中，则等落地后再触发，保证回弹不被吞掉。
 
 ### 模拟器踩坑（实测）
 
