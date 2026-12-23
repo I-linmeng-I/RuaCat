@@ -1,0 +1,3895 @@
+{
+  "format": "qxqy-simulator-save",
+  "version": 4,
+  "meta": {
+    "name": "drawcat-physics"
+  },
+  "activeAssetType": "server-control-template",
+  "serverLogic": {
+    "version": 1,
+    "rules": []
+  },
+  "controlGuidChanges": [],
+  "scriptSync": null,
+  "assets": {
+    "server": {
+      "layoutSchemaVersion": 2,
+      "version": 1,
+      "meta": {
+        "name": "DrawCat物理验证",
+        "assetType": "server-control-template",
+        "sourceFormat": "authoring",
+        "sourceFile": ""
+      },
+      "canvasId": "pc-16-9",
+      "keyHintDevice": "auto",
+      "selectedId": "n1",
+      "root": {
+        "id": "sc1",
+        "kind": "server-container",
+        "name": "客户端控件容器",
+        "guid": 1073741847,
+        "giaRelatedGuids": [],
+        "active": true,
+        "visible": true,
+        "canControllerFocus": false,
+        "syncAllDevices": true,
+        "giaRaw": {
+          "genericField501": 0,
+          "footerField505": 0
+        },
+        "transformByPlatform": {
+          "KEYBOARD": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "TOUCHSCREEN": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "CONTROLLER_CONSOLE": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "CONTROLLER_MOBILE": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "n1",
+            "kind": "container",
+            "name": "DrawCatRoot",
+            "guid": 1073741901,
+            "giaRelatedGuids": [],
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1600,
+                  "y": 900
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1600,
+                  "y": 900
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1600,
+                  "y": 900
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1600,
+                  "y": 900
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "resetBtn",
+                "kind": "cursor",
+                "name": "ResetBtn",
+                "guid": 1073741906,
+                "giaRelatedGuids": [],
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "cursorField501": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 660,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 150,
+                      "y": 56
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 660,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 150,
+                      "y": 56
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 660,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 150,
+                      "y": 56
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 660,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 150,
+                      "y": 56
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "resetBtnTxt",
+                    "kind": "textbox",
+                    "name": "ResetText",
+                    "guid": 1073741907,
+                    "giaRelatedGuids": [],
+                    "active": true,
+                    "visible": true,
+                    "canControllerFocus": false,
+                    "syncAllDevices": true,
+                    "giaRaw": {
+                      "genericField501": 0,
+                      "footerField505": 0,
+                      "textField501": 20,
+                      "textField503": 12,
+                      "textAlign": 1
+                    },
+                    "transformByPlatform": {
+                      "KEYBOARD": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "TOUCHSCREEN": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "CONTROLLER_CONSOLE": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "CONTROLLER_MOBILE": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      }
+                    },
+                    "children": [],
+                    "scriptMappingIds": [],
+                    "fontSize": 24,
+                    "adaptiveFontSize": false,
+                    "minimumFontSize": 12,
+                    "fontColor": 4294967295,
+                    "bgColor": 1712330788,
+                    "enableOutline": true,
+                    "outlineColor": 4278190080,
+                    "horizontalAlignment": "Middle",
+                    "verticalAlignment": "Middle",
+                    "text": "重置"
+                  },
+                  {
+                    "id": "resetBtnBg",
+                    "kind": "image",
+                    "name": "ResetBg",
+                    "guid": 1073741908,
+                    "giaRelatedGuids": [],
+                    "giaInfoIndex": 21,
+                    "giaInfoIndexSource": "authoring",
+                    "active": true,
+                    "visible": true,
+                    "canControllerFocus": false,
+                    "syncAllDevices": true,
+                    "giaRaw": {
+                      "genericField501": 0,
+                      "footerField505": 0,
+                      "imageSlotType": 0,
+                      "imageField502": 1,
+                      "imageField503": 0,
+                      "imageField504": 1,
+                      "imageField505": 1,
+                      "imageField506": 0,
+                      "imageField507": 2,
+                      "imageFillType": 1
+                    },
+                    "transformByPlatform": {
+                      "KEYBOARD": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "TOUCHSCREEN": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "CONTROLLER_CONSOLE": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      },
+                      "CONTROLLER_MOBILE": {
+                        "scale": {
+                          "x": 1,
+                          "y": 1,
+                          "z": 1
+                        },
+                        "rotation": {
+                          "x": 0,
+                          "y": 0,
+                          "z": 0
+                        },
+                        "anchorMin": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "anchorMax": {
+                          "x": 0.5,
+                          "y": 0.5
+                        },
+                        "offset": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "size": {
+                          "x": 150,
+                          "y": 56
+                        },
+                        "pivot": {
+                          "x": 0.5,
+                          "y": 0.5
+                        }
+                      }
+                    },
+                    "children": [],
+                    "scriptMappingIds": [],
+                    "imageSource": "StaticReference",
+                    "imageType": null,
+                    "imageId": 100001,
+                    "imageColor": 4292943176,
+                    "enableMask": false,
+                    "enableSoftEdge": false,
+                    "softEdgeMode": "Percentage",
+                    "softEdgeWidthX": 8,
+                    "softEdgeWidthY": 8,
+                    "horizontalSoftRange": 85,
+                    "verticalSoftRange": 85,
+                    "enableFill": false,
+                    "fillType": "Horizontal",
+                    "fillHorizontalType": "Left",
+                    "fillVerticalType": "Bottom",
+                    "fillRadial90Type": "BottomLeft",
+                    "fillRadialType": "Bottom",
+                    "fillAmount": 1,
+                    "reverseMaskArea": false
+                  }
+                ],
+                "scriptMappingIds": [],
+                "raycastTarget": true
+              },
+              {
+                "id": "statusText",
+                "kind": "textbox",
+                "name": "StatusText",
+                "guid": 1073741905,
+                "giaRelatedGuids": [],
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "textField501": 20,
+                  "textField503": 12,
+                  "textAlign": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -60,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 1120,
+                      "y": 84
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -60,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 1120,
+                      "y": 84
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -60,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 1120,
+                      "y": 84
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -60,
+                      "y": 380
+                    },
+                    "size": {
+                      "x": 1120,
+                      "y": 84
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "fontSize": 22,
+                "adaptiveFontSize": false,
+                "minimumFontSize": 12,
+                "fontColor": 4294507260,
+                "bgColor": 1712330788,
+                "enableOutline": true,
+                "outlineColor": 4278190080,
+                "horizontalAlignment": "Left",
+                "verticalAlignment": "Middle",
+                "text": "状态: 初始化中..."
+              },
+              {
+                "id": "inputLayer",
+                "kind": "cursor",
+                "name": "InputLayer",
+                "guid": 1073741904,
+                "giaRelatedGuids": [],
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "cursorField501": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "anchorMax": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "anchorMax": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "anchorMax": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "anchorMax": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "raycastTarget": true
+              },
+              {
+                "id": "worldLayer",
+                "kind": "container",
+                "name": "WorldLayer",
+                "guid": 1073741903,
+                "giaRelatedGuids": [],
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "isolateNavigation": false,
+                "disableKeyEventPassthrough": false,
+                "disableCursorEventPassthrough": false,
+                "showCursor": true
+              },
+              {
+                "id": "bgImage",
+                "kind": "image",
+                "name": "Background",
+                "guid": 1073741909,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 22,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 1600,
+                      "y": 900
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4279640110,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              }
+            ],
+            "scriptMappingIds": [
+              1073742001
+            ],
+            "isolateNavigation": false,
+            "disableKeyEventPassthrough": false,
+            "disableCursorEventPassthrough": false,
+            "showCursor": true
+          }
+        ],
+        "scriptMappingIds": []
+      }
+    },
+    "client": {
+      "layoutSchemaVersion": 2,
+      "version": 1,
+      "meta": {
+        "name": "DrawCat物理模板",
+        "assetType": "client-control-template",
+        "sourceFormat": "authoring",
+        "sourceFile": "",
+        "giaNextAssetIndex": 100
+      },
+      "canvasId": "pc-16-9",
+      "keyHintDevice": "auto",
+      "selectedId": "tpl_head",
+      "root": {
+        "id": "sc1",
+        "kind": "container",
+        "name": "客户端模板根",
+        "guid": 1073741848,
+        "giaRelatedGuids": [],
+        "active": true,
+        "visible": true,
+        "canControllerFocus": false,
+        "syncAllDevices": true,
+        "giaRaw": {
+          "genericField501": 0,
+          "footerField505": 0
+        },
+        "transformByPlatform": {
+          "KEYBOARD": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "TOUCHSCREEN": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "CONTROLLER_CONSOLE": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "CONTROLLER_MOBILE": {
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "anchorMin": {
+              "x": 0,
+              "y": 0
+            },
+            "anchorMax": {
+              "x": 1,
+              "y": 1
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 0,
+              "y": 0
+            },
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "tpl_head",
+            "kind": "container",
+            "name": "猫头模板",
+            "guid": 1073742101,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 1,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 46,
+                  "y": 46
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 46,
+                  "y": 46
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 46,
+                  "y": 46
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 46,
+                  "y": 46
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "tpl_head_ear_l",
+                "kind": "image",
+                "name": "左耳",
+                "guid": 1073742111,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 11,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": -12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4293428538,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              },
+              {
+                "id": "tpl_head_ear_r",
+                "kind": "image",
+                "name": "右耳",
+                "guid": 1073742112,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 12,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 12,
+                      "y": 22
+                    },
+                    "size": {
+                      "x": 12,
+                      "y": 14
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4293428538,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              },
+              {
+                "id": "tpl_head_eye_l",
+                "kind": "image",
+                "name": "左眼",
+                "guid": 1073742113,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 13,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4280165424,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              },
+              {
+                "id": "tpl_head_eye_r",
+                "kind": "image",
+                "name": "右眼",
+                "guid": 1073742114,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 14,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 16,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 16,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 16,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 16,
+                      "y": 6
+                    },
+                    "size": {
+                      "x": 6,
+                      "y": 6
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4280165424,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              },
+              {
+                "id": "tpl_head_face",
+                "kind": "image",
+                "name": "猫头主体",
+                "guid": 1073742115,
+                "giaRelatedGuids": [],
+                "giaInfoIndex": 15,
+                "giaInfoIndexSource": "authoring",
+                "active": true,
+                "visible": true,
+                "canControllerFocus": false,
+                "syncAllDevices": true,
+                "giaRaw": {
+                  "genericField501": 0,
+                  "footerField505": 0,
+                  "imageSlotType": 0,
+                  "imageField502": 1,
+                  "imageField503": 0,
+                  "imageField504": 1,
+                  "imageField505": 1,
+                  "imageField506": 0,
+                  "imageField507": 2,
+                  "imageFillType": 1
+                },
+                "transformByPlatform": {
+                  "KEYBOARD": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 46,
+                      "y": 46
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "TOUCHSCREEN": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 46,
+                      "y": 46
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_CONSOLE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 46,
+                      "y": 46
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  },
+                  "CONTROLLER_MOBILE": {
+                    "scale": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "rotation": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "anchorMin": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "anchorMax": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "offset": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "size": {
+                      "x": 46,
+                      "y": 46
+                    },
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    }
+                  }
+                },
+                "children": [],
+                "scriptMappingIds": [],
+                "imageSource": "StaticReference",
+                "imageType": null,
+                "imageId": 100001,
+                "imageColor": 4294942538,
+                "enableMask": false,
+                "enableSoftEdge": false,
+                "softEdgeMode": "Percentage",
+                "softEdgeWidthX": 8,
+                "softEdgeWidthY": 8,
+                "horizontalSoftRange": 85,
+                "verticalSoftRange": 85,
+                "enableFill": false,
+                "fillType": "Horizontal",
+                "fillHorizontalType": "Left",
+                "fillVerticalType": "Bottom",
+                "fillRadial90Type": "BottomLeft",
+                "fillRadialType": "Bottom",
+                "fillAmount": 1,
+                "reverseMaskArea": false
+              }
+            ],
+            "scriptMappingIds": [],
+            "isolateNavigation": false,
+            "disableKeyEventPassthrough": false,
+            "disableCursorEventPassthrough": false,
+            "showCursor": false
+          },
+          {
+            "id": "tpl_seg",
+            "kind": "image",
+            "name": "猫身段",
+            "guid": 1073742102,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 2,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 42,
+                  "y": 42
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 42,
+                  "y": 42
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 42,
+                  "y": 42
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 42,
+                  "y": 42
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4294948971,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_tail",
+            "kind": "image",
+            "name": "猫尾段",
+            "guid": 1073742103,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 3,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 38,
+                  "y": 38
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 38,
+                  "y": 38
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 38,
+                  "y": 38
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 38,
+                  "y": 38
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4293295650,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_link",
+            "kind": "image",
+            "name": "猫身连接",
+            "guid": 1073742104,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 4,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 40,
+                  "y": 28
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 40,
+                  "y": 28
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 40,
+                  "y": 28
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 40,
+                  "y": 28
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4294952836,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_ground",
+            "kind": "image",
+            "name": "地面",
+            "guid": 1073742105,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 5,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 3200,
+                  "y": 220
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 3200,
+                  "y": 220
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 3200,
+                  "y": 220
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 3200,
+                  "y": 220
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4282076478,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_tick",
+            "kind": "image",
+            "name": "刻度桩",
+            "guid": 1073742106,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 6,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 6,
+                  "y": 30
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 6,
+                  "y": 30
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 6,
+                  "y": 30
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 6,
+                  "y": 30
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4287281295,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_draw_seg",
+            "kind": "image",
+            "name": "绘制线",
+            "guid": 1073742107,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 7,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 20,
+                  "y": 10
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 20,
+                  "y": 10
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 20,
+                  "y": 10
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 20,
+                  "y": 10
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4281908728,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          },
+          {
+            "id": "tpl_wheel",
+            "kind": "image",
+            "name": "轮子",
+            "guid": 1073742108,
+            "giaRelatedGuids": [],
+            "giaInfoIndex": 8,
+            "giaInfoIndexSource": "authoring",
+            "active": true,
+            "visible": true,
+            "canControllerFocus": false,
+            "syncAllDevices": true,
+            "giaRaw": {
+              "genericField501": 0,
+              "footerField505": 0,
+              "imageSlotType": 0,
+              "imageField502": 1,
+              "imageField503": 0,
+              "imageField504": 1,
+              "imageField505": 1,
+              "imageField506": 0,
+              "imageField507": 2,
+              "imageFillType": 1
+            },
+            "transformByPlatform": {
+              "KEYBOARD": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 22,
+                  "y": 22
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "TOUCHSCREEN": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 22,
+                  "y": 22
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_CONSOLE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 22,
+                  "y": 22
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              },
+              "CONTROLLER_MOBILE": {
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "anchorMin": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "anchorMax": {
+                  "x": 0.5,
+                  "y": 0.5
+                },
+                "offset": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 22,
+                  "y": 22
+                },
+                "pivot": {
+                  "x": 0.5,
+                  "y": 0.5
+                }
+              }
+            },
+            "children": [],
+            "scriptMappingIds": [],
+            "imageSource": "StaticReference",
+            "imageType": null,
+            "imageId": 100001,
+            "imageColor": 4280232247,
+            "enableMask": false,
+            "enableSoftEdge": false,
+            "softEdgeMode": "Percentage",
+            "softEdgeWidthX": 8,
+            "softEdgeWidthY": 8,
+            "horizontalSoftRange": 85,
+            "verticalSoftRange": 85,
+            "enableFill": false,
+            "fillType": "Horizontal",
+            "fillHorizontalType": "Left",
+            "fillVerticalType": "Bottom",
+            "fillRadial90Type": "BottomLeft",
+            "fillRadialType": "Bottom",
+            "fillAmount": 1,
+            "reverseMaskArea": false
+          }
+        ],
+        "scriptMappingIds": [],
+        "isolateNavigation": false,
+        "disableKeyEventPassthrough": false,
+        "disableCursorEventPassthrough": false,
+        "showCursor": false
+      }
+    },
+    "scripts": [
+      {
+        "id": "1073742001",
+        "guid": 1073742001,
+        "path": "physics.lua",
+        "source": "-- Draw Cat 最小物理手感验证（纯 Lua 2D 物理，无引擎物理）\n-- 参考：技术文档/DrawCat物理参数与手感还原.md\n-- 玩法循环：在画布任意位置按住拖动 → 松开后猫按画线延长/形变窜出 → 稍停 → 快速收缩回弹。\n-- 地图：一条无限长平面（地面 + 滚动刻度桩）。\n\n-- ===== 1. 序列化参数（来自 Unity Addressables 提取） =====\nlocal GRAVITY                    = 9.81\nlocal CAT_GRAVITY_SCALE          = 1.7\nlocal BODY_COUNT                 = 4\nlocal SEGMENT_LENGTH             = 0.5    -- 基础段长（世界单位）\nlocal BODY_RADIUS                = 0.28   -- 猫段圆半径（世界单位）\nlocal BODY_MASS                  = 0.25   -- 猫身 mass 0.15~0.4\n\nlocal DEFAULT_MOVE_SPEED         = 3.0    -- 默认移动速度（m/s）\nlocal ANGLE_RETURN               = 2.0    -- 朝向回正倍率\nlocal SPLINE_OFFSET              = 0.1    -- 样条平滑偏移\nlocal COYOTE_TIME                = 0.15   -- 土狼时间（s）\nlocal MAX_VELOCITY_CHANGE        = 5.0    -- 每步最大速度变化\n\nlocal SQUASH_AMOUNT_X            = 0.15\nlocal SQUASH_AMOUNT_Y            = 0.20\nlocal SQUASH_DURATION            = 0.35\nlocal SQUASH_FREQUENCY           = 18.0\n\n-- ===== 1.1 可调手感参数（最小物理验证） =====\nlocal CONFIG = {\n  extendSpeed = 2.0,          -- 生长速度：身体总长每秒增加多少（世界单位/秒）\n  shrinkSpeed = 1.6,          -- 收缩速度：收缩开始时的身体总长收缩速度（世界单位/秒）\n  shrinkAccel = 2.4,          -- 收缩加速度：越收缩越快（世界单位/秒²）\n  reboundStrength = 1.0,      -- 收缩回弹力度：压扁弹动幅度倍率（0 = 关闭回弹）\n  turnDuration = 0.5,         -- 转向时间：伸长前上半身转到曲线方向所需时间（秒）\n  shrinkAlignDuration = 0.45  -- 收缩前归位时间：尾段和后身段转回线段起点方向所需时间（秒）\n}\n\n-- ===== 2. 渲染与场景常量（模拟器专用，单位：px） =====\nlocal CANVAS_W                   = 1600\nlocal CANVAS_H                   = 900\nlocal PPU                        = 80     -- 1 世界单位 = 80px\nlocal GROUND_SCREEN_Y            = -200   -- 地面 Y = 0 对应的屏幕中心偏移\nlocal GROUND_HEIGHT              = 220    -- 地面块厚度\nlocal CAT_SCREEN_OFFSET_X        = -240   -- 猫质心在屏幕上的默认 X 偏移\n\n-- 模板 GUID（必须与 build-drawcat-save.mjs 一致）\nlocal TPL_BODY_HEAD              = 1073742101\nlocal TPL_BODY_SEG               = 1073742102\nlocal TPL_BODY_TAIL              = 1073742103\nlocal TPL_LINK                   = 1073742104\nlocal TPL_GROUND_BAR             = 1073742105\nlocal TPL_TICK                   = 1073742106\nlocal TPL_DRAW_SEG               = 1073742107\nlocal TPL_WHEEL                  = 1073742108\n\n-- 画线与收缩参数\nlocal MIN_DRAW_DIST_PX           = 10     -- 采样最小间距（px）\nlocal MAX_DRAW_POINTS            = 48     -- 预览线最大段数\nlocal MAX_EXTEND_FACTOR          = 4.5    -- 最大延长倍率（相对基础总长）\nlocal HOLD_AFTER_EXTEND          = 0.32   -- 延长到位后短暂停留再收缩（s）\nlocal LOWER_BODY_COUNT          = 2      -- 固定不动的后两节（尾段 + 后身段）\nlocal CONSTRAINT_ITERS           = 6      -- 距离约束迭代次数\nlocal FIXED_DT                   = 1 / 60\nlocal MAX_FRAME_DT               = 0.05\n\n-- 刻度桩\nlocal TICK_COUNT                 = 24\nlocal TICK_SPACING_U             = 1.0    -- 每 1 世界单位一个刻度\n\n-- ===== 3. 状态 =====\nlocal STATE_IDLE       = 'IDLE'\nlocal STATE_DRAWING    = 'DRAWING'\nlocal STATE_TURNING    = 'TURNING'\nlocal STATE_EXTENDING  = 'EXTENDING'\nlocal STATE_HOLDING    = 'HOLDING'\nlocal STATE_ALIGNING   = 'ALIGNING'\nlocal STATE_SHORTENING = 'SHORTENING'\n\nlocal started       = false\nlocal built         = false\nlocal state         = STATE_IDLE\nlocal simAccum      = 0\nlocal simTime       = 0\nlocal hudAccum      = 0\n\nlocal bodies        = {}   -- 4 段刚体 { x, y, vx, vy, r, grounded }\nlocal curSegLen     = SEGMENT_LENGTH\nlocal targetSegLen  = SEGMENT_LENGTH\nlocal baseTotalLen  = SEGMENT_LENGTH * (BODY_COUNT - 1)\nlocal fixedLowerLen = SEGMENT_LENGTH * (LOWER_BODY_COUNT - 1)\nlocal baseUpperLen  = SEGMENT_LENGTH * (BODY_COUNT - LOWER_BODY_COUNT)\nlocal coyoteTimer   = 0\nlocal camX          = 0\n\n-- 绘制轨迹（UI 画布中心坐标系，单位 px；以及转成世界相对偏移）\nlocal drawPtsPx     = {}\nlocal drawCount     = 0\nlocal isPointerDown = false\n\n-- 延长 / 保持 / 收缩状态数据\nlocal turnTimer     = 0\nlocal extendTurnFromAngle = 0\nlocal extendTurnToAngle = 0\nlocal extendTurnDuration = 0\nlocal extendTimer   = 0\nlocal extendDur     = 0.3\nlocal extendAnchorX = 0\nlocal extendAnchorY = 0\nlocal extendUpperStart = baseUpperLen\nlocal extendUpperTarget = baseUpperLen\nlocal extendCurveX = {}\nlocal extendCurveY = {}\nlocal extendCurveCum = {}\nlocal extendCurveCount = 0\nlocal extendStartX  = {}\nlocal extendStartY  = {}\nlocal extendStartAngle = {}\nlocal alignTimer    = 0\nlocal alignT        = 0\nlocal alignStartX   = {}\nlocal alignStartY   = {}\nlocal alignStartAngle = {}\nlocal alignTargetX  = {}\nlocal alignTargetY  = {}\nlocal shrinkForwardAngle = 0\nlocal shortenTimer  = 0\nlocal shrinkSpeedCur = 0\nlocal shortenAnchorX = 0\nlocal shortenAnchorY = 0\nlocal shortenSegLen = SEGMENT_LENGTH\nlocal shortenDirX = -1\nlocal shortenDirY = 0\nlocal shortenHeadAngle = 0\nlocal shortenStartX = {}\nlocal shortenStartY = {}\nlocal holdTimer     = 0\nlocal squashTimer   = 0\nlocal pendingRebound = false\n\n-- 落地刚体状态（整条身体按一根刚性杆处理）\nlocal rigidAngle    = 0\nlocal rigidCenterX  = 0\nlocal rigidCenterY  = BODY_RADIUS\nlocal rigidVx       = 0\nlocal rigidVy       = 0\nlocal rigidOmega    = 0\nlocal RIGID_TIP_STIFFNESS = 22.0\nlocal RIGID_TIP_DAMPING   = 7.0\nlocal RIGID_MAX_OMEGA     = 12.0\nlocal lastDrawLen   = 0\nlocal lastSpeed     = 0\nlocal isGroundedAny = false\n\n-- 控件引用\nlocal worldRoot     = nil\nlocal inputArea     = nil\nlocal resetBtn      = nil\nlocal statusText    = nil\nlocal bodyViews     = {}\nlocal linkViews     = {}\nlocal wheelViews    = {}\nlocal groundBar     = nil\nlocal tickViews     = {}\nlocal drawSegViews  = {}\n\n-- ===== 4. 工具函数 =====\nlocal function clamp(v, lo, hi)\n  if v < lo then return lo end\n  if v > hi then return hi end\n  return v\nend\n\nlocal function lerp(a, b, t)\n  return a + (b - a) * t\nend\n\nlocal function limitVelocityChange(dv, maxDv)\n  if dv > maxDv then return maxDv end\n  if dv < -maxDv then return -maxDv end\n  return dv\nend\n\nlocal function getControlRoot()\n  local obj = script.object\n  if not obj then return nil end\n  return obj\nend\n\nlocal function findSiblingOrChild(name)\n  local obj = script.object\n  if not obj then return nil end\n  local c = obj:GetChild(name)\n  if c then return c end\n  local p = obj.parent\n  if p then\n    c = p:GetChild(name)\n    if c then return c end\n  end\n  return nil\nend\n\nlocal function spawnTemplate(tplIndex, parent, name)\n  if not parent then return nil end\n  local ok, c = pcall(game.InstantiateClientUIControl, tplIndex, parent)\n  if not ok or c == nil then\n    print('[DrawCat] Instantiate 失败 tpl=' .. tostring(tplIndex) .. ' err=' .. tostring(c))\n    return nil\n  end\n  if name and c.name ~= nil then\n    pcall(function() c.name = name end)\n  end\n  c:SetActive(true)\n  c:SetVisible(true)\n  return c\nend\n\nlocal function worldToScreen(wx, wy)\n  local sx = (wx - camX) * PPU + CAT_SCREEN_OFFSET_X\n  local sy = wy * PPU + GROUND_SCREEN_Y\n  return sx, sy\nend\n\nlocal function uiPosToCentered(ux, uy)\n  -- CursorEventData:GetUIPos() 原点在画布左下角\n  return ux - CANVAS_W * 0.5, uy - CANVAS_H * 0.5\nend\n\n-- ===== 5. 初始化 / 重置 =====\nlocal function resetCat()\n  bodies = {}\n  local startY = BODY_RADIUS\n  for i = 1, BODY_COUNT do\n    -- bodies[1] 为尾段，bodies[BODY_COUNT] 为头段（向右行进）\n    local x = (i - BODY_COUNT) * SEGMENT_LENGTH\n    bodies[i] = {\n      x = x,\n      y = startY,\n      vx = 0,\n      vy = 0,\n      r = BODY_RADIUS,\n      grounded = true\n    }\n  end\n  curSegLen = SEGMENT_LENGTH\n  targetSegLen = SEGMENT_LENGTH\n  camX = bodies[BODY_COUNT].x\n  coyoteTimer = COYOTE_TIME\n  state = STATE_IDLE\n  turnTimer = 0\n  extendTimer = 0\n  alignTimer = 0\n  alignT = 0\n  shortenTimer = 0\n  extendStartX = {}\n  extendStartY = {}\n  extendStartAngle = {}\n  extendCurveX = {}\n  extendCurveY = {}\n  extendCurveCum = {}\n  extendCurveCount = 0\n  alignStartX = {}\n  alignStartY = {}\n  alignStartAngle = {}\n  alignTargetX = {}\n  alignTargetY = {}\n  shortenStartX = {}\n  shortenStartY = {}\n  holdTimer = 0\n  squashTimer = 0\n  pendingRebound = false\n  rigidAngle = 0\n  rigidCenterX = 0\n  rigidCenterY = BODY_RADIUS\n  rigidVx = 0\n  rigidVy = 0\n  rigidOmega = 0\n  local sx, sy = 0, 0\n  for i = 1, BODY_COUNT do\n    sx = sx + bodies[i].x\n    sy = sy + bodies[i].y\n  end\n  rigidCenterX = sx / BODY_COUNT\n  rigidCenterY = sy / BODY_COUNT\n  lastDrawLen = 0\n  drawPtsPx = {}\n  drawCount = 0\n  isPointerDown = false\nend\n\nlocal function buildViews()\n  if built then return true end\n  local parent = worldRoot or getControlRoot()\n  if not parent then return false end\n\n  -- 地面长条\n  groundBar = spawnTemplate(TPL_GROUND_BAR, parent, 'GroundBar')\n  if not groundBar then return false end\n  groundBar:SetSizeDelta(CANVAS_W * 2, GROUND_HEIGHT)\n  groundBar:SetAnchoredPosition(0, GROUND_SCREEN_Y - GROUND_HEIGHT * 0.5)\n\n  -- 地面刻度桩（循环复用，表现无限长平面）\n  tickViews = {}\n  for i = 1, TICK_COUNT do\n    local t = spawnTemplate(TPL_TICK, parent, 'Tick_' .. i)\n    if t then\n      tickViews[i] = t\n    end\n  end\n\n  -- 预览绘制线段池\n  drawSegViews = {}\n  for i = 1, MAX_DRAW_POINTS do\n    local s = spawnTemplate(TPL_DRAW_SEG, parent, 'DrawSeg_' .. i)\n    if s then\n      s:SetVisible(false)\n      drawSegViews[i] = s\n    end\n  end\n\n  -- 猫身连接条（画在节点下面）\n  linkViews = {}\n  for i = 1, BODY_COUNT - 1 do\n    local lk = spawnTemplate(TPL_LINK, parent, 'CatLink_' .. i)\n    if lk then\n      linkViews[i] = lk\n    end\n  end\n\n  -- 两个轮子（文档：2 个 Wheel）\n  wheelViews = {}\n  for i = 1, 2 do\n    local wh = spawnTemplate(TPL_WHEEL, parent, 'CatWheel_' .. i)\n    if wh then\n      wheelViews[i] = wh\n    end\n  end\n\n  -- 4 段猫身刚体（头/身/尾不同模板）\n  bodyViews = {}\n  for i = 1, BODY_COUNT do\n    local tpl = TPL_BODY_SEG\n    if i == BODY_COUNT then\n      tpl = TPL_BODY_HEAD\n    elseif i == 1 then\n      tpl = TPL_BODY_TAIL\n    end\n    local b = spawnTemplate(tpl, parent, 'CatBody_' .. i)\n    if b then\n      bodyViews[i] = b\n    end\n  end\n\n  built = true\n  print('[DrawCat] buildViews 完成：bodies=' .. #bodyViews .. ' links=' .. #linkViews .. ' ticks=' .. #tickViews)\n  return true\nend\n\n-- ===== 6. 样条平滑与画线解析 =====\nlocal function smoothDrawPoints(rawPts, count)\n  if count < 3 or SPLINE_OFFSET <= 0 then\n    return rawPts, count\n  end\n  local out = {}\n  out[1] = { x = rawPts[1].x, y = rawPts[1].y }\n  for i = 2, count - 1 do\n    local prev = rawPts[i - 1]\n    local curr = rawPts[i]\n    local nextPt = rawPts[i + 1]\n    local ax = (prev.x + nextPt.x) * 0.5\n    local ay = (prev.y + nextPt.y) * 0.5\n    out[i] = {\n      x = lerp(curr.x, ax, SPLINE_OFFSET),\n      y = lerp(curr.y, ay, SPLINE_OFFSET)\n    }\n  end\n  out[count] = { x = rawPts[count].x, y = rawPts[count].y }\n  return out, count\nend\n\nlocal function sampleExtendCurve(dist)\n  if extendCurveCount < 2 then return 0, 0 end\n  local d = clamp(dist, 0, extendCurveCum[extendCurveCount])\n  local segIdx = 2\n  while segIdx < extendCurveCount and extendCurveCum[segIdx] < d do\n    segIdx = segIdx + 1\n  end\n  local d0 = extendCurveCum[segIdx - 1]\n  local d1 = extendCurveCum[segIdx]\n  local t = 0\n  if d1 > d0 then\n    t = (d - d0) / (d1 - d0)\n  end\n  return lerp(extendCurveX[segIdx - 1], extendCurveX[segIdx], t),\n    lerp(extendCurveY[segIdx - 1], extendCurveY[segIdx], t)\nend\n\nlocal function sampleCurveTargets()\n  if drawCount < 2 then return false end\n  local pts, count = smoothDrawPoints(drawPtsPx, drawCount)\n\n  -- 计算总弧长（世界单位）\n  local cumLen = { 0 }\n  local totalPx = 0\n  for i = 2, count do\n    local dx = pts[i].x - pts[i - 1].x\n    local dy = pts[i].y - pts[i - 1].y\n    totalPx = totalPx + math.sqrt(dx * dx + dy * dy)\n    cumLen[i] = totalPx\n  end\n  local totalU = totalPx / PPU\n  if totalU < 0.25 then return false end\n\n  local maxTotalU = baseTotalLen * MAX_EXTEND_FACTOR\n  local desiredTotalU = clamp(totalU, baseTotalLen * 1.15, maxTotalU)\n  local desiredUpperU = desiredTotalU - fixedLowerLen\n  local scale = desiredUpperU / totalU\n  lastDrawLen = desiredTotalU\n\n  -- 把绘制曲线映射到世界坐标；以后身段（bodies[2]）为线段起点\n  local originX = pts[1].x\n  local originY = pts[1].y\n  extendCurveX = {}\n  extendCurveY = {}\n  extendCurveCum = {}\n  extendCurveCount = count\n  for i = 1, count do\n    extendCurveX[i] = (pts[i].x - originX) / PPU * scale\n    extendCurveY[i] = (pts[i].y - originY) / PPU * scale\n    extendCurveCum[i] = cumLen[i] / PPU * scale\n  end\n  extendUpperStart = baseUpperLen\n  extendUpperTarget = desiredUpperU\n  targetSegLen = desiredTotalU / (BODY_COUNT - 1)\n\n  -- 线性匀速增长：按增加的总长度计算耗时，避免弹簧式缓动\n  local addedLen = desiredTotalU - baseTotalLen\n  extendDur = clamp(addedLen / CONFIG.extendSpeed, 0.25, 4.0)\n  extendTimer = 0\n  holdTimer = 0\n  pendingRebound = false\n  extendAnchorX = bodies[LOWER_BODY_COUNT].x\n  extendAnchorY = bodies[LOWER_BODY_COUNT].y\n  extendStartX = {}\n  extendStartY = {}\n  extendStartAngle = {}\n  for bi = 1, BODY_COUNT do\n    extendStartX[bi] = bodies[bi].x\n    extendStartY[bi] = bodies[bi].y\n  end\n  for bi = 1, LOWER_BODY_COUNT do\n    local a = bodies[bi]\n    local b = bodies[bi + 1]\n    extendStartAngle[bi] = math.atan(b.y - a.y, b.x - a.x) * 180 / math.pi\n  end\n\n  -- 转向阶段：先把上半身转到曲线起始切线方向，转向完成前不开始伸长\n  local curveStartAngle = 0\n  for i = 2, extendCurveCount do\n    local dx = extendCurveX[i] - extendCurveX[1]\n    local dy = extendCurveY[i] - extendCurveY[1]\n    if dx * dx + dy * dy > 0.000001 then\n      curveStartAngle = math.atan(dy, dx) * 180 / math.pi\n      break\n    end\n  end\n  local root = bodies[LOWER_BODY_COUNT]\n  local upperStart = bodies[LOWER_BODY_COUNT + 1]\n  extendTurnFromAngle = math.atan(upperStart.y - root.y, upperStart.x - root.x) * 180 / math.pi\n  extendTurnToAngle = curveStartAngle\n  extendTurnDuration = math.max(0, CONFIG.turnDuration)\n  turnTimer = 0\n  if extendTurnDuration <= 0 then\n    extendTurnFromAngle = extendTurnToAngle\n    state = STATE_EXTENDING\n  else\n    state = STATE_TURNING\n  end\n  return true\nend\n\n-- ===== 7. 输入事件 =====\nlocal function onPointerDown(eventData)\n  if not built then return end\n  isPointerDown = true\n  state = STATE_DRAWING\n  local ux, uy = eventData:GetUIPos()\n  local cx, cy = uiPosToCentered(ux, uy)\n  drawPtsPx = { { x = cx, y = cy } }\n  drawCount = 1\nend\n\nlocal function onPointerDrag(eventData)\n  if not isPointerDown or state ~= STATE_DRAWING then return end\n  if drawCount >= MAX_DRAW_POINTS then return end\n  local ux, uy = eventData:GetUIPos()\n  local cx, cy = uiPosToCentered(ux, uy)\n  local prev = drawPtsPx[drawCount]\n  local dx = cx - prev.x\n  local dy = cy - prev.y\n  if dx * dx + dy * dy >= MIN_DRAW_DIST_PX * MIN_DRAW_DIST_PX then\n    drawCount = drawCount + 1\n    drawPtsPx[drawCount] = { x = cx, y = cy }\n  end\nend\n\nlocal function onPointerUp(eventData)\n  if not isPointerDown then return end\n  isPointerDown = false\n  if state ~= STATE_DRAWING then return end\n  if eventData then\n    local ux, uy = eventData:GetUIPos()\n    local cx, cy = uiPosToCentered(ux, uy)\n    local prev = drawPtsPx[drawCount]\n    local dx = cx - prev.x\n    local dy = cy - prev.y\n    if dx * dx + dy * dy >= 4 and drawCount < MAX_DRAW_POINTS then\n      drawCount = drawCount + 1\n      drawPtsPx[drawCount] = { x = cx, y = cy }\n    end\n  end\n\n  if not sampleCurveTargets() then\n    -- 画线太短：当作小跳/轻点，给一个向前的短脉冲\n    local head = bodies[BODY_COUNT]\n    head.vx = head.vx + limitVelocityChange(DEFAULT_MOVE_SPEED * 0.8, MAX_VELOCITY_CHANGE)\n    head.vy = head.vy + limitVelocityChange(3.2, MAX_VELOCITY_CHANGE)\n    state = STATE_IDLE\n  end\n  drawPtsPx = {}\n  drawCount = 0\nend\n\nlocal function bindInput()\n  if inputArea then\n    inputArea:AddCursorEventListener(Enum.CursorEventType.CursorDown, onPointerDown)\n    inputArea:AddCursorEventListener(Enum.CursorEventType.CursorBeginDrag, onPointerDrag)\n    inputArea:AddCursorEventListener(Enum.CursorEventType.CursorDrag, onPointerDrag)\n    inputArea:AddCursorEventListener(Enum.CursorEventType.CursorEndDrag, onPointerUp)\n    inputArea:AddCursorEventListener(Enum.CursorEventType.CursorUp, onPointerUp)\n    print('[DrawCat] 已绑定 InputArea 光标事件')\n  else\n    print('[DrawCat] 警告：未找到 InputArea')\n  end\n\n  if resetBtn then\n    resetBtn:AddCursorEventListener(Enum.CursorEventType.CursorClick, function()\n      resetCat()\n      print('[DrawCat] 重置猫到起点')\n    end)\n  end\nend\n\n-- ===== 8. 物理步进 =====\nlocal function rigidMinOffsetY(angle)\n  local halfLen = SEGMENT_LENGTH * (BODY_COUNT - 1) * 0.5\n  local sa = math.sin(angle)\n  local minOffY = math.huge\n  for i = 1, BODY_COUNT do\n    local off = (i - 1) * SEGMENT_LENGTH - halfLen\n    local oy = off * sa\n    if oy < minOffY then minOffY = oy end\n  end\n  return minOffY\nend\n\nlocal function stepRigidBody(dt)\n  local halfLen = SEGMENT_LENGTH * (BODY_COUNT - 1) * 0.5\n  rigidVy = rigidVy - (GRAVITY * CAT_GRAVITY_SCALE) * dt\n  rigidCenterY = rigidCenterY + rigidVy * dt\n  rigidCenterX = rigidCenterX + rigidVx * dt\n\n  local minOffY = rigidMinOffsetY(rigidAngle)\n  local grounded = false\n  if rigidCenterY + minOffY <= BODY_RADIUS then\n    rigidCenterY = BODY_RADIUS - minOffY\n    if rigidVy < 0 then rigidVy = 0 end\n    grounded = true\n    while rigidAngle > math.pi do rigidAngle = rigidAngle - 2 * math.pi end\n    while rigidAngle <= -math.pi do rigidAngle = rigidAngle + 2 * math.pi end\n    local target = 0\n    if rigidAngle > math.pi * 0.5 then\n      target = math.pi\n    elseif rigidAngle < -math.pi * 0.5 then\n      target = -math.pi\n    end\n    local delta = target - rigidAngle\n    if math.abs(delta) < 0.006 and math.abs(rigidOmega) < 0.15 then\n      rigidAngle = target\n      rigidOmega = 0\n    else\n      rigidOmega = rigidOmega + delta * RIGID_TIP_STIFFNESS * dt\n      rigidOmega = rigidOmega * clamp(1 - RIGID_TIP_DAMPING * dt, 0, 1)\n      if rigidOmega > RIGID_MAX_OMEGA then rigidOmega = RIGID_MAX_OMEGA end\n      if rigidOmega < -RIGID_MAX_OMEGA then rigidOmega = -RIGID_MAX_OMEGA end\n      rigidAngle = rigidAngle + rigidOmega * dt\n    end\n    minOffY = rigidMinOffsetY(rigidAngle)\n    rigidCenterY = BODY_RADIUS - minOffY\n  end\n\n  if grounded then\n    isGroundedAny = true\n    if pendingRebound then\n      squashTimer = SQUASH_DURATION\n      pendingRebound = false\n    end\n  else\n    isGroundedAny = false\n  end\n\n  local ca = math.cos(rigidAngle)\n  local sa = math.sin(rigidAngle)\n  local speedSum = 0\n  for i = 1, BODY_COUNT do\n    local b = bodies[i]\n    local off = (i - 1) * SEGMENT_LENGTH - halfLen\n    b.x = rigidCenterX + ca * off\n    b.y = rigidCenterY + sa * off\n    local vx = rigidVx - rigidOmega * sa * off\n    local vy = rigidVy + rigidOmega * ca * off\n    b.vx = vx\n    b.vy = vy\n    b.grounded = grounded\n    speedSum = speedSum + math.sqrt(vx * vx + vy * vy)\n  end\n  lastSpeed = speedSum / BODY_COUNT\nend\n\nlocal function stepPhysics(dt)\n  simTime = simTime + dt\n  local tail = bodies[1]\n  local head = bodies[BODY_COUNT]\n\n  local wasTurning = (state == STATE_TURNING)\n  local wasExtending = (state == STATE_EXTENDING)\n  local wasAligning = (state == STATE_ALIGNING)\n  local wasShortening = (state == STATE_SHORTENING)\n\n  -- 1) 按状态更新目标段长与位置\n  if state == STATE_TURNING then\n    turnTimer = turnTimer + dt\n    local t = 1\n    if extendTurnDuration > 0 then\n      t = clamp(turnTimer / extendTurnDuration, 0, 1)\n    end\n    local diff = extendTurnToAngle - extendTurnFromAngle\n    while diff > 180 do diff = diff - 360 end\n    while diff < -180 do diff = diff + 360 end\n    local ang = extendTurnFromAngle + diff * t\n    local rad = ang * math.pi / 180\n    local ux, uy = math.cos(rad), math.sin(rad)\n    local upperSegCount = BODY_COUNT - LOWER_BODY_COUNT\n    for i = 1, BODY_COUNT do\n      local b = bodies[i]\n      if i <= LOWER_BODY_COUNT then\n        b.x = extendStartX[i]\n        b.y = extendStartY[i]\n      else\n        local dist = extendUpperStart * (i - LOWER_BODY_COUNT) / upperSegCount\n        b.x = extendAnchorX + ux * dist\n        b.y = math.max(BODY_RADIUS, extendAnchorY + uy * dist)\n      end\n      b.vx = 0\n      b.vy = 0\n    end\n    if t >= 1 then\n      state = STATE_EXTENDING\n      extendTimer = 0\n    end\n\n  elseif state == STATE_EXTENDING then\n    extendTimer = extendTimer + dt\n    local progress = clamp(extendTimer / extendDur, 0, 1)\n    curSegLen = lerp(SEGMENT_LENGTH, targetSegLen, progress)\n\n    -- 后两节保持不动，上半身以后身段为起点沿着绘制曲线逐步长出去\n    local upperLen = lerp(extendUpperStart, extendUpperTarget, progress)\n    local upperSegCount = BODY_COUNT - LOWER_BODY_COUNT\n    for i = 1, BODY_COUNT do\n      local b = bodies[i]\n      if i <= LOWER_BODY_COUNT then\n        b.x = extendStartX[i]\n        b.y = extendStartY[i]\n      else\n        local frac = (i - LOWER_BODY_COUNT) / upperSegCount\n        local cx, cy = sampleExtendCurve(upperLen * frac)\n        b.x = extendAnchorX + cx\n        b.y = math.max(BODY_RADIUS, extendAnchorY + cy)\n      end\n      b.vx = 0\n      b.vy = 0\n    end\n\n    if progress >= 1 then\n      state = STATE_HOLDING\n      holdTimer = 0\n    end\n\n  elseif state == STATE_HOLDING then\n    holdTimer = holdTimer + dt\n    if holdTimer >= HOLD_AFTER_EXTEND then\n      state = STATE_ALIGNING\n      targetSegLen = SEGMENT_LENGTH\n      pendingRebound = false\n      alignTimer = 0\n      alignT = 0\n      shortenAnchorX = head.x\n      shortenAnchorY = head.y\n      local rootBody = bodies[LOWER_BODY_COUNT]\n      local fdx = head.x - rootBody.x\n      local fdy = head.y - rootBody.y\n      local flen = math.sqrt(fdx * fdx + fdy * fdy)\n      if flen < 0.0001 then\n        fdx, fdy, flen = 1, 0, 1\n      end\n      fdx, fdy = fdx / flen, fdy / flen\n      shrinkForwardAngle = math.atan(fdy, fdx) * 180 / math.pi\n      shortenDirX = -fdx\n      shortenDirY = -fdy\n      local prevBody = bodies[BODY_COUNT - 1]\n      shortenHeadAngle = math.atan(head.y - prevBody.y, head.x - prevBody.x) * 180 / math.pi\n\n      alignStartX = {}\n      alignStartY = {}\n      alignStartAngle = {}\n      alignTargetX = {}\n      alignTargetY = {}\n      for i = 1, BODY_COUNT do\n        alignStartX[i] = bodies[i].x\n        alignStartY[i] = bodies[i].y\n      end\n      for i = 1, LOWER_BODY_COUNT do\n        alignStartAngle[i] = extendStartAngle[i] or shrinkForwardAngle\n        alignTargetX[i] = alignStartX[i]\n        alignTargetY[i] = alignStartY[i]\n      end\n      alignTargetX[LOWER_BODY_COUNT] = rootBody.x\n      alignTargetY[LOWER_BODY_COUNT] = rootBody.y\n      alignTargetX[1] = rootBody.x + shortenDirX * SEGMENT_LENGTH\n      alignTargetY[1] = rootBody.y + shortenDirY * SEGMENT_LENGTH\n    end\n\n  elseif state == STATE_ALIGNING then\n    alignTimer = alignTimer + dt\n    local dur = math.max(0, CONFIG.shrinkAlignDuration)\n    local t = 1\n    if dur > 0 then\n      t = clamp(alignTimer / dur, 0, 1)\n    end\n    alignT = t\n    -- 收缩前归位：尾段和后身段转到线段起点的位置与方向，头和上半身不动\n    for i = 1, BODY_COUNT do\n      local b = bodies[i]\n      if i <= LOWER_BODY_COUNT then\n        b.x = lerp(alignStartX[i], alignTargetX[i], t)\n        b.y = lerp(alignStartY[i], alignTargetY[i], t)\n      else\n        b.x = alignStartX[i]\n        b.y = alignStartY[i]\n      end\n      b.vx = 0\n      b.vy = 0\n    end\n    head.x = shortenAnchorX\n    head.y = shortenAnchorY\n    if t >= 1 then\n      for i = 1, LOWER_BODY_COUNT do\n        bodies[i].x = alignTargetX[i]\n        bodies[i].y = alignTargetY[i]\n      end\n      state = STATE_SHORTENING\n      shortenTimer = 0\n      shrinkSpeedCur = CONFIG.shrinkSpeed\n      shortenSegLen = curSegLen\n      shortenStartX = {}\n      shortenStartY = {}\n      for i = 1, BODY_COUNT do\n        shortenStartX[i] = bodies[i].x\n        shortenStartY[i] = bodies[i].y\n      end\n    end\n\n  elseif state == STATE_SHORTENING then\n    shortenTimer = shortenTimer + dt\n    shrinkSpeedCur = shrinkSpeedCur + CONFIG.shrinkAccel * dt\n    curSegLen = curSegLen - shrinkSpeedCur * dt / (BODY_COUNT - 1)\n    local progress = 1\n    if shortenSegLen > SEGMENT_LENGTH then\n      progress = clamp((shortenSegLen - curSegLen) / (shortenSegLen - SEGMENT_LENGTH), 0, 1)\n    end\n    local shrinkDone = curSegLen <= SEGMENT_LENGTH\n    if shrinkDone then\n      curSegLen = SEGMENT_LENGTH\n      progress = 1\n    end\n\n    -- 头段固定不动不转，其余各段沿绘制线段方向旋转收缩\n    for i = 1, BODY_COUNT do\n      local b = bodies[i]\n      local finalX = shortenAnchorX + shortenDirX * (BODY_COUNT - i) * SEGMENT_LENGTH\n      local finalY = shortenAnchorY + shortenDirY * (BODY_COUNT - i) * SEGMENT_LENGTH\n      b.x = lerp(shortenStartX[i], finalX, progress)\n      b.y = lerp(shortenStartY[i], finalY, progress)\n      b.vx = 0\n      b.vy = 0\n    end\n    head.x = shortenAnchorX\n    head.y = shortenAnchorY\n\n    if shrinkDone then\n      state = STATE_IDLE\n      pendingRebound = true\n      local sx, sy = 0, 0\n      for i = 1, BODY_COUNT do\n        sx = sx + bodies[i].x\n        sy = sy + bodies[i].y\n      end\n      rigidCenterX = sx / BODY_COUNT\n      rigidCenterY = sy / BODY_COUNT\n      rigidAngle = math.atan(-shortenDirY, -shortenDirX)\n      rigidVx = 0\n      rigidVy = 0\n      rigidOmega = 0\n    end\n\n  else\n    -- IDLE / DRAWING\n    curSegLen = SEGMENT_LENGTH\n  end\n\n  local kinematic = wasTurning or wasExtending or wasAligning or wasShortening\n    or state == STATE_TURNING or state == STATE_ALIGNING or state == STATE_HOLDING or state == STATE_SHORTENING\n\n  if not kinematic then\n    -- IDLE / DRAWING：整条身体按一根刚体杆落地，不分段弯曲\n    stepRigidBody(dt)\n  else\n    lastSpeed = 0\n    isGroundedAny = false\n  end\n\n  -- 5) 土狼时间更新\n  if isGroundedAny then\n    coyoteTimer = COYOTE_TIME\n  else\n    coyoteTimer = math.max(0, coyoteTimer - dt)\n  end\n\n  -- 6) 压扁动画计时\n  if squashTimer > 0 then\n    squashTimer = math.max(0, squashTimer - dt)\n  end\n\n  -- 7) 镜头平滑跟随猫质心 X；延长/停留/收缩期间锁住镜头，保证尾段或头段在画面上不动\n  if state == STATE_IDLE or state == STATE_DRAWING then\n    local cx = 0\n    for i = 1, BODY_COUNT do cx = cx + bodies[i].x end\n    cx = cx / BODY_COUNT\n    camX = lerp(camX, cx, clamp(dt * 6.5, 0, 1))\n  end\nend\n\n-- ===== 9. 渲染同步 =====\nlocal function renderScene()\n  if not built then return end\n\n  -- 压扁缩放（收缩完成或落地时程序化弹动）\n  local sxScale = 1\n  local syScale = 1\n  if squashTimer > 0 then\n    local t = 1 - squashTimer / SQUASH_DURATION\n    local decay = 1 - t\n    local wave = math.sin(t * SQUASH_FREQUENCY)\n    local strength = CONFIG.reboundStrength\n    sxScale = 1 + SQUASH_AMOUNT_X * wave * decay * strength\n    syScale = 1 - SQUASH_AMOUNT_Y * wave * decay * strength\n  end\n\n  -- 1) 地面刻度桩（按 camX 滚动回绕）\n  local minTickWorldX = math.floor(camX - 10)\n  for i = 1, TICK_COUNT do\n    local tv = tickViews[i]\n    if tv then\n      local wx = minTickWorldX + (i - 1) * TICK_SPACING_U\n      local sx, _ = worldToScreen(wx, 0)\n      local isMajor = (math.floor(wx + 0.5) % 5 == 0)\n      local h = isMajor and 42 or 20\n      tv:SetSizeDelta(isMajor and 8 or 4, h)\n      tv:SetAnchoredPosition(sx, GROUND_SCREEN_Y - h * 0.5)\n    end\n  end\n\n  -- 2) 预览画线（仅 DRAWING 阶段显示）\n  for i = 1, MAX_DRAW_POINTS do\n    local sv = drawSegViews[i]\n    if sv then\n      if state == STATE_DRAWING and i < drawCount then\n        local p1 = drawPtsPx[i]\n        local p2 = drawPtsPx[i + 1]\n        local dx = p2.x - p1.x\n        local dy = p2.y - p1.y\n        local len = math.sqrt(dx * dx + dy * dy)\n        local angDeg = math.atan(dy, dx) * 180 / math.pi\n        sv:SetVisible(true)\n        sv:SetAnchoredPosition((p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5)\n        sv:SetSizeDelta(math.max(8, len + 4), 10)\n        sv:SetLocalRotation(0, 0, angDeg)\n      else\n        sv:SetVisible(false)\n      end\n    end\n  end\n\n  -- 3) 猫身连接条\n  for i = 1, BODY_COUNT - 1 do\n    local lv = linkViews[i]\n    if lv then\n      local a = bodies[i]\n      local b = bodies[i + 1]\n      local ax, ay = worldToScreen(a.x, a.y)\n      local bx, by = worldToScreen(b.x, b.y)\n      local dx = bx - ax\n      local dy = by - ay\n      local len = math.sqrt(dx * dx + dy * dy)\n      local angDeg = math.atan(dy, dx) * 180 / math.pi\n      lv:SetAnchoredPosition((ax + bx) * 0.5, (ay + by) * 0.5)\n      lv:SetSizeDelta(math.max(10, len), 30 * syScale)\n      lv:SetLocalRotation(0, 0, angDeg)\n    end\n  end\n\n  -- 4) 轮子（跟在尾段与头段底部）\n  local wheelBodyIdx = { 1, BODY_COUNT }\n  for i = 1, 2 do\n    local wv = wheelViews[i]\n    if wv then\n      local b = bodies[wheelBodyIdx[i]]\n      local wx, wy = worldToScreen(b.x, b.y - b.r * 0.55)\n      wv:SetAnchoredPosition(wx, wy)\n      wv:SetLocalRotation(0, 0, -(b.x * 180))\n    end\n  end\n\n  -- 5) 4 段猫身节点\n  for i = 1, BODY_COUNT do\n    local bv = bodyViews[i]\n    if bv then\n      local b = bodies[i]\n      local bx, by = worldToScreen(b.x, b.y)\n      local ang = 0\n      if i == BODY_COUNT and (state == STATE_ALIGNING or state == STATE_SHORTENING) then\n        ang = shortenHeadAngle\n      elseif i <= LOWER_BODY_COUNT and state == STATE_ALIGNING then\n        ang = lerp(alignStartAngle[i] or shrinkForwardAngle, shrinkForwardAngle, alignT)\n      elseif i <= LOWER_BODY_COUNT and (state == STATE_TURNING or state == STATE_EXTENDING or state == STATE_HOLDING) then\n        ang = extendStartAngle[i] or 0\n      elseif i < BODY_COUNT then\n        local nb = bodies[i + 1]\n        ang = math.atan(nb.y - b.y, nb.x - b.x) * 180 / math.pi\n      elseif i > 1 then\n        local pb = bodies[i - 1]\n        ang = math.atan(b.y - pb.y, b.x - pb.x) * 180 / math.pi\n      end\n      bv:SetAnchoredPosition(bx, by)\n      bv:SetLocalScale(sxScale, syScale, 1)\n      bv:SetLocalRotation(0, 0, ang)\n    end\n  end\nend\n\nlocal function updateHud()\n  if not statusText then return end\n  local totalLen = curSegLen * (BODY_COUNT - 1)\n  local txt = string.format(\n    '状态: %s | 总长: %.2fm (目标 %.2fm) | 速度: %.2fm/s | X: %.2fm | 接地: %s (土狼 %.2fs)\\n参数: 生长 %.1f m/s | 收缩 %.1f m/s | 收缩加速 %.1f m/s² | 回弹 %.2f | 转向 %.2fs | 归位 %.2fs',\n    state,\n    totalLen,\n    targetSegLen * (BODY_COUNT - 1),\n    lastSpeed,\n    camX,\n    isGroundedAny and '是' or '否',\n    coyoteTimer,\n    CONFIG.extendSpeed,\n    CONFIG.shrinkSpeed,\n    CONFIG.shrinkAccel,\n    CONFIG.reboundStrength,\n    CONFIG.turnDuration,\n    CONFIG.shrinkAlignDuration\n  )\n  pcall(function() statusText.text = txt end)\nend\n\n-- ===== 10. 生命周期 =====\nlocal function ensureStarted()\n  if started then return end\n  started = true\n  worldRoot = findSiblingOrChild('WorldLayer') or getControlRoot()\n  inputArea = findSiblingOrChild('InputLayer')\n  resetBtn = findSiblingOrChild('ResetBtn')\n  statusText = findSiblingOrChild('StatusText')\n  resetCat()\n  bindInput()\n  script:EnableUpdate(true)\n  print('[DrawCat] 初始化完成（等待 OnStart/OnUpdate 建控）')\nend\n\nfunction OnInit()\n  ensureStarted()\nend\n\nfunction OnStart()\n  ensureStarted()\n  buildViews()\n  renderScene()\n  updateHud()\nend\n\nfunction OnUpdate(dt)\n  if not started then ensureStarted() end\n  if not built then\n    if not buildViews() then return end\n  end\n\n  local frameDt = clamp(dt or 0, 0, MAX_FRAME_DT)\n  simAccum = simAccum + frameDt\n  while simAccum >= FIXED_DT do\n    stepPhysics(FIXED_DT)\n    simAccum = simAccum - FIXED_DT\n  end\n\n  renderScene()\n\n  hudAccum = hudAccum + frameDt\n  if hudAccum >= 0.1 then\n    hudAccum = 0\n    updateHud()\n  end\nend\n\nfunction OnDestroy()\n  print('[DrawCat] OnDestroy')\nend\n",
+        "controlId": "n1",
+        "controlAsset": "server-control-template"
+      }
+    ]
+  }
+}
