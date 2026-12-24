@@ -34,10 +34,12 @@ M.Cat = {
   rigidMaxOmega = 12.0,
   airRightingKp = 14.0,      -- 空中翻正弹性（肚子朝下、脸朝右，对齐 angleReturnMagnification 手感）
   airRightingKd = 4.2,       -- 空中翻正阻尼（防止转过头狂甩）
-  groundRightingKp = 12.0,   -- 落地后尝试翻回正面的柔和力矩（力气不大 → Q 弹摇晃）
-  groundRightingKd = 3.2,    -- 落地翻正阻尼（决定 Q 弹来回摇几下）
+  groundRightingKp = 12.0,   -- 侧倒/微歪时的柔和翻正弹性
+  groundRightingKd = 3.2,    -- 落地翻正阻尼
   groundRightingMax = 18.0,  -- 落地翻正最大角加速度上限
-  groundRightingMinCos = -0.35, -- cos(angle) 小于该值（太接近背朝下）时放弃挣扎，避免在 ±π 间来回抽搐
+  groundStruggleAccel = 30.0,    -- 背朝下挣扎角加速度（力度决定摆幅）
+  groundStruggleDamp = 1.6,      -- 背朝下挣扎阻尼（越小越 Q 弹，越大衰竭越快）
+  groundStruggleMinSwing = 0.22, -- 单次挣扎最小摆幅（弧度，≈12.6°；小于此值说明只剩微弱蠕动，直接放弃）
   frictionMu = 0.65,         -- 库仑摩擦系数（决定边角打滑与脚部最大牵引）
   defaultMoveSpeed = 3.0,    -- 正面朝下接地时的自动前进速度（世界单位/s，0 = 关闭自动走）
   walkDriveAccel = 14.0,     -- 自动前进驱动加速度（受摩擦上限约束）

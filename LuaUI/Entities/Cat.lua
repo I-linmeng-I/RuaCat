@@ -635,6 +635,11 @@ function OnTick(dt, colliders)
       rigid.cx, rigid.cy = sx / BODY_COUNT, sy / BODY_COUNT
       rigid.angle = math.atan(head.y - bodies[1].y, head.x - bodies[1].x)
       rigid.vx, rigid.vy, rigid.omega = 0, 0, 0
+      rigid.struggleDone = false
+      rigid.struggleDir = nil
+      rigid.struggleArmed = false
+      rigid.strugglePeakDelta = 0
+      rigid.struggleStartAngle = nil
     end
   else
     -- IDLE / DRAWING：统一调用 PhysicsLib 刚体步进

@@ -273,9 +273,17 @@ function M.stepCatRigidBody(st, dt, colliders)
       st.omega = st.omega + supportRx * remImpulse * invInertia
       st.omega = st.omega * M.clamp(1 - 2.4 * dt, 0, 1)
     else
-      local minCos = WC.Cat.groundRightingMinCos or -0.35
-      if ca > minCos then
-        -- 侧倒/微歪：尝试以有限力气翻回正面（angle = 0），形成柔和的 Q 弹摇晃
+      local isUpsideDown = (ca < -0.25)
+      if not isUpsideDown then
+        -- 侧倒/微歪：柔和 PD 翻回正面（angle = 0）
+        if ca > 0.6 then
+          -- 真正翻回接近正面时才复位挣扎状态
+          st.struggleDone = false
+          st.struggleDir = nil
+          st.struggleArmed = false
+          st.strugglePeakDelta = 0
+          st.struggleStartAngle = nil
+        end
         local err = -st.angle
         local gKp = WC.Cat.groundRightingKp or 12.0
         local gKd = WC.Cat.groundRightingKd or 3.2
@@ -288,18 +296,56 @@ function M.stepCatRigidBody(st, dt, colliders)
           if st.vy < 0 then st.vy = 0 end
         end
       else
-        -- 太接近背朝下：放弃挣扎并强阻尼稳住（避免在 +π / -π 跳变处来回抽搐）
-        st.omega = st.omega * M.clamp(1 - 14.0 * dt, 0, 1)
-        if math.abs(math.sin(st.angle)) < 0.09 and math.abs(st.omega) < 0.5 and math.abs(st.vy) < 0.8 then
-          st.angle = (st.angle >= 0) and math.pi or -math.pi
-          st.omega = 0
-          if st.vy < 0 then st.vy = 0 end
+        -- 背朝下：无固定计时器、无硬次数；单次摆幅小于阈值（只剩小小蠕动）就自然放弃挣扎
+        local sAccel = WC.Cat.groundStruggleAccel or 30.0
+        local sDamp = WC.Cat.groundStruggleDamp or 1.6
+        local minSwing = WC.Cat.groundStruggleMinSwing or 0.22
+        if st.struggleDir == nil then
+          st.struggleDir = (st.angle >= 0) and -1 or 1
+          st.struggleArmed = false
+          st.struggleStartAngle = st.angle
+          st.strugglePeakDelta = 0
+        end
+
+        if not st.struggleDone then
+          -- 追踪本次挣扎相对于起始角度的最大摆幅（处理 ±π 环绕）
+          local d = st.angle - (st.struggleStartAngle or st.angle)
+          while d > math.pi do d = d - 2 * math.pi end
+          while d <= -math.pi do d = d + 2 * math.pi end
+          local absD = math.abs(d)
+          if absD > (st.strugglePeakDelta or 0) then
+            st.strugglePeakDelta = absD
+          end
+
+          local dirSpeed = st.omega * st.struggleDir
+          if dirSpeed > 1.0 then
+            st.struggleArmed = true
+          elseif st.struggleArmed and dirSpeed <= 0.15 then
+            if (st.strugglePeakDelta or 0) < minSwing then
+              -- 这次挣扎没怎么起来（小小蠕动）→ 放弃挣扎
+              st.struggleDone = true
+            else
+              st.struggleDir = -st.struggleDir
+              st.struggleStartAngle = st.angle
+              st.strugglePeakDelta = 0
+              st.struggleArmed = false
+            end
+          end
+          st.omega = st.omega + (st.struggleDir * sAccel - st.omega * sDamp) * dt
+        else
+          -- 已放弃挣扎：强阻尼平稳躺平
+          st.omega = st.omega * M.clamp(1 - 14.0 * dt, 0, 1)
+          if math.abs(math.sin(st.angle)) < 0.09 and math.abs(st.omega) < 0.5 and math.abs(st.vy) < 0.8 then
+            st.angle = (st.angle >= 0) and math.pi or -math.pi
+            st.omega = 0
+            if st.vy < 0 then st.vy = 0 end
+          end
         end
       end
     end
     st.omega = M.clamp(st.omega, -M.RIGID_MAX_OMEGA, M.RIGID_MAX_OMEGA)
   else
-    -- 空中未接触物体：像猫一样以最小旋转角主动转向肚子朝下、脸朝右（angle = 0）
+    -- 空中：不因短暂弹离地面 1~2 帧就清零 struggleCount（由玩家下次画线/落正时清零）
     local err = -st.angle
     local aKp = WC.Cat.airRightingKp or 14.0
     local aKd = WC.Cat.airRightingKd or 4.2
