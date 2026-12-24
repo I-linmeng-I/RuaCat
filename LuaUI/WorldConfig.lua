@@ -37,6 +37,7 @@ M.Cat = {
   groundRightingKp = 12.0,   -- 落地后尝试翻回正面的柔和力矩（力气不大 → Q 弹摇晃）
   groundRightingKd = 3.2,    -- 落地翻正阻尼（决定 Q 弹来回摇几下）
   groundRightingMax = 18.0,  -- 落地翻正最大角加速度上限
+  groundRightingMinCos = -0.35, -- cos(angle) 小于该值（太接近背朝下）时放弃挣扎，避免在 ±π 间来回抽搐
   frictionMu = 0.65,         -- 库仑摩擦系数（决定边角打滑与脚部最大牵引）
   defaultMoveSpeed = 3.0,    -- 正面朝下接地时的自动前进速度（世界单位/s，0 = 关闭自动走）
   walkDriveAccel = 14.0,     -- 自动前进驱动加速度（受摩擦上限约束）

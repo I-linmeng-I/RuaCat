@@ -273,18 +273,28 @@ function M.stepCatRigidBody(st, dt, colliders)
       st.omega = st.omega + supportRx * remImpulse * invInertia
       st.omega = st.omega * M.clamp(1 - 2.4 * dt, 0, 1)
     else
-      -- 落地后仍尝试以有限力气翻回正面（angle = 0，肚子朝下脸朝右），形成 Q 弹摇晃感
-      local err = -st.angle
-      local gKp = WC.Cat.groundRightingKp or 12.0
-      local gKd = WC.Cat.groundRightingKd or 3.2
-      local gMax = WC.Cat.groundRightingMax or 18.0
-      local accel = M.clamp(err * gKp - st.omega * gKd, -gMax, gMax)
-      st.omega = st.omega + accel * dt
-      -- 仅在接近正面且低速时静止吸附（不再把猫锁死在背部朝下 math.pi）
-      if math.abs(st.angle) < 0.06 and math.abs(st.omega) < 0.35 and math.abs(st.vy) < 0.6 then
-        st.angle = 0
-        st.omega = 0
-        if st.vy < 0 then st.vy = 0 end
+      local minCos = WC.Cat.groundRightingMinCos or -0.35
+      if ca > minCos then
+        -- 侧倒/微歪：尝试以有限力气翻回正面（angle = 0），形成柔和的 Q 弹摇晃
+        local err = -st.angle
+        local gKp = WC.Cat.groundRightingKp or 12.0
+        local gKd = WC.Cat.groundRightingKd or 3.2
+        local gMax = WC.Cat.groundRightingMax or 18.0
+        local accel = M.clamp(err * gKp - st.omega * gKd, -gMax, gMax)
+        st.omega = st.omega + accel * dt
+        if math.abs(st.angle) < 0.06 and math.abs(st.omega) < 0.35 and math.abs(st.vy) < 0.6 then
+          st.angle = 0
+          st.omega = 0
+          if st.vy < 0 then st.vy = 0 end
+        end
+      else
+        -- 太接近背朝下：放弃挣扎并强阻尼稳住（避免在 +π / -π 跳变处来回抽搐）
+        st.omega = st.omega * M.clamp(1 - 14.0 * dt, 0, 1)
+        if math.abs(math.sin(st.angle)) < 0.09 and math.abs(st.omega) < 0.5 and math.abs(st.vy) < 0.8 then
+          st.angle = (st.angle >= 0) and math.pi or -math.pi
+          st.omega = 0
+          if st.vy < 0 then st.vy = 0 end
+        end
       end
     end
     st.omega = M.clamp(st.omega, -M.RIGID_MAX_OMEGA, M.RIGID_MAX_OMEGA)
