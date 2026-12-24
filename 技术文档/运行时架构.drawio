@@ -1,0 +1,118 @@
+<mxfile host="65bd71144e">
+    <diagram id="rt-overview" name="运行时·容器与启动">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1280" pageHeight="860" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="rtTitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1" value="《画猫》运行时·容器与启动 —— UI 即世界（单黑板 + 关卡模板实例化）" vertex="1">
+                    <mxGeometry height="30" width="900" x="40" y="20" as="geometry"/>
+                </mxCell>
+
+                <!-- Global Blackboard -->
+                <mxCell id="bb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;GlobalBlackboard（唯一全局黑板）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;• ownedSkins / currentSkin（皮肤）　• unlockedLevels（已解锁关卡）&lt;br&gt;• unlockedTutorials（已解锁教程）　• &lt;b&gt;currentLevel（当前关卡 ID）&lt;/b&gt;&lt;br&gt;• paused / frozen（冻结真值）&lt;br&gt;• Subscribe / Publish（反向事件：level_won / level_failed / skin_changed）" vertex="1">
+                    <mxGeometry height="115" width="520" x="40" y="75" as="geometry"/>
+                </mxCell>
+
+                <!-- GameRoot UI Container -->
+                <mxCell id="grpGR" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontSize=12;fontColor=#2c4f7c;spacingTop=4;spacingLeft=8;" value="GameRoot（本身即一层 primary UI · 由 UINavigation 统一创建/销毁）" vertex="1">
+                    <mxGeometry height="470" width="520" x="40" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="drawBoard" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;DrawBoard（画板）&lt;/b&gt; —— 光标事件抓取 + 预览画线渲染" vertex="1">
+                    <mxGeometry height="50" width="480" x="60" y="268" as="geometry"/>
+                </mxCell>
+                <mxCell id="catNode" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;Cat（Cat.lua）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;4 质点 + fillViews 曲线填充池 · 7 态画线伸长/收缩/回弹 · 皮肤表现" vertex="1">
+                    <mxGeometry height="70" width="480" x="60" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvlGrp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#3d662d;spacingTop=4;spacingLeft=8;" value="LevelContainer（从 UIConfig.Levels 按 currentLevel 实例化）" vertex="1">
+                    <mxGeometry height="255" width="480" x="60" y="425" as="geometry"/>
+                </mxCell>
+                <mxCell id="terrain" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;align=left;spacing=6;" value="&lt;b&gt;Terrain*（统一命名地形块）&lt;/b&gt; —— 不挂脚本，启动扫进 colliders[]" vertex="1">
+                    <mxGeometry height="45" width="440" x="80" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="goal" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;Goal（Goal.lua）&lt;/b&gt;&lt;br&gt;通关矩形实体" vertex="1">
+                    <mxGeometry height="65" width="205" x="80" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="ball" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;IronBall*（.lua）&lt;/b&gt;&lt;br&gt;可滚动铁球实体" vertex="1">
+                    <mxGeometry height="65" width="205" x="315" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="hudOver" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=left;spacing=6;" value="&lt;b&gt;ScreenHUD（覆盖层 UI）&lt;/b&gt; —— 压在 GameRoot 之上，不挡画板输入（暂停 / 换肤 / 关卡名）" vertex="1">
+                    <mxGeometry height="55" width="520" x="40" y="725" as="geometry"/>
+                </mxCell>
+
+                <!-- Right: Startup & Level Load Flow -->
+                <mxCell id="flowGrp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d79b00;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#9a6b00;spacingTop=4;spacingLeft=8;" value="启动与切关流程（零复用池复杂度）" vertex="1">
+                    <mxGeometry height="370" width="600" x="620" y="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="① UIRoot 打开 GameRoot → 读 GlobalBlackboard.currentLevel" vertex="1">
+                    <mxGeometry height="55" width="540" x="650" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="② 查 UIConfig.Levels[currentLevel] 拿模板控件 ID → 实例化 LevelContainer" vertex="1">
+                    <mxGeometry height="55" width="540" x="650" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="③ 遍历子节点：Terrain* → colliders[]（碰撞箱数组）&#xa;事件实体 → 按种类注册进 entityLists[kind]" vertex="1">
+                    <mxGeometry height="65" width="540" x="650" y="265" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="④ 通关/重试/下一关：改黑板 currentLevel → UI 销毁旧内容根并重新走 ①~③" vertex="1">
+                    <mxGeometry height="55" width="540" x="650" y="355" as="geometry"/>
+                </mxCell>
+
+                <!-- Bottom Right: Note -->
+                <mxCell id="noteRt" parent="1" style="shape=note;size=16;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;align=left;verticalAlign=top;fontSize=12;spacing=8;" value="&lt;b&gt;为什么这样更轻？&lt;/b&gt;&lt;br&gt;&lt;br&gt;• 不再维护独立的 WorldRoot/FrontRoot 层级与对象池&lt;br&gt;• 关卡直接就是一张编辑器摆好的 UI 模板，切关 = 销毁旧根 + 实例化新根&lt;br&gt;• 地形块不挂脚本，只被 GameRoot 扫一次变成纯数值数组&lt;br&gt;• 所有跨局数据统一在 GlobalBlackboard，以后接 GSTS 服务端信号只换底层读写" vertex="1">
+                    <mxGeometry height="190" width="600" x="620" y="485" as="geometry"/>
+                </mxCell>
+
+                <!-- Edges -->
+                <mxCell id="r1" edge="1" parent="1" source="bb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;endFill=1;" target="s1" value="读 currentLevel">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d79b00;strokeWidth=1.5;endArrow=block;endFill=1;" target="s2"/>
+                <mxCell id="r3" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;strokeWidth=1.5;endArrow=block;endFill=1;" target="s3"/>
+                <mxCell id="r4" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;" target="s4"/>
+                <mxCell id="r5" edge="1" parent="1" source="bb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.2;exitY=1;entryX=0.2;entryY=0;" target="grpGR" value="skin / paused">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="rt-events" name="事件分发与物理依赖">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1280" pageHeight="760" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="evTitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1" value="对称事件分发与统一物理库 —— Cat / IronBall / Goal 共用 PhysicsLib.lua" vertex="1">
+                    <mxGeometry height="30" width="900" x="40" y="20" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="grLoop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontSize=13;spacing=8;" value="&lt;b&gt;GameRoot 帧循环与事件分发器&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;1. 派发 &lt;b&gt;OnTick(dt)&lt;/b&gt; 给所有动态实体&lt;br&gt;2. 检测与 colliders[] 碰撞 → 派发 &lt;b&gt;OnCollideTerrain(hit)&lt;/b&gt;&lt;br&gt;3. 检测实体间碰撞 → &lt;b&gt;同时派发给双方 OnCollideEntity(otherKind, info)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="140" width="520" x="380" y="75" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="eCat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;spacing=6;" value="&lt;b&gt;Cat.lua&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;只管猫独有逻辑：&lt;br&gt;画线 / 伸长 / 收缩 / 回弹 / 皮肤&lt;br&gt;响应：OnCollideTerrain / OnCollideEntity" vertex="1">
+                    <mxGeometry height="110" width="260" x="60" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="eBall" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;spacing=6;" value="&lt;b&gt;IronBall.lua&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;重力与质心滚动实体&lt;br&gt;被猫撞后受冲量滚走&lt;br&gt;响应：OnCollideTerrain / OnCollideEntity" vertex="1">
+                    <mxGeometry height="110" width="260" x="360" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="eGoal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;spacing=6;" value="&lt;b&gt;Goal.lua&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;通关矩形实体&lt;br&gt;响应：OnCollideEntity('Cat', ...)&lt;br&gt;→ 写黑板触发过关结算" vertex="1">
+                    <mxGeometry height="110" width="260" x="660" y="290" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="physLib" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=left;fontSize=13;spacing=8;" value="&lt;b&gt;PhysicsLib.lua（纯函数 · 无状态 · 全实体共用）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;• 重力积分 &amp; 阻尼　• 质心滚动（支持球/刚体）　• 4 质点局部支撑力矩&lt;br&gt;• AABB / 圆 / 线段碰撞检测　• 冲量与动量交换（按质量/半径参数化）" vertex="1">
+                    <mxGeometry height="110" width="840" x="220" y="485" as="geometry"/>
+                </mxCell>
+
+                <!-- Dispatch Edges -->
+                <mxCell id="d1" edge="1" parent="1" source="grLoop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d79b00;strokeWidth=2;endArrow=block;endFill=1;" target="eCat" value="对称分发"/>
+                <mxCell id="d2" edge="1" parent="1" source="grLoop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=2;endArrow=block;endFill=1;" target="eBall" value="对称分发"/>
+                <mxCell id="d3" edge="1" parent="1" source="grLoop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;strokeWidth=1.5;endArrow=block;endFill=1;" target="eGoal" value="Invoke"/>
+
+                <!-- PhysicsLib Usage Edges -->
+                <mxCell id="p1" edge="1" parent="1" source="eCat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=open;endFill=0;" target="physLib" value="调用"/>
+                <mxCell id="p2" edge="1" parent="1" source="eBall" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=open;endFill=0;" target="physLib" value="调用"/>
+
+                <!-- Symmetric Collision Example -->
+                <mxCell id="sym" edge="1" parent="1" source="eCat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;strokeWidth=2;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="eBall" value="同时触发双方"/>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

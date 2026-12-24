@@ -708,13 +708,19 @@ local function stepRigidBody(dt)
   while rigidAngle <= -math.pi do rigidAngle = rigidAngle + 2 * math.pi end
 
   -- 2) 用 4 个质点逐一检测局部支撑（重心在刚体中心，支撑只在一侧时自动产生力矩旋转）
+  --    使用 CONTACT_SLOP 容差 + 同步冲量，消除平躺/背部着地时的逐帧交替抽搐
+  local CONTACT_SLOP = 0.025
+  local BALANCE_DEADZONE = 0.04
   local ca = math.cos(rigidAngle)
   local sa = math.sin(rigidAngle)
   local maxPen = 0
   local contactCount = 0
+  local supportCount = 0
   local minRx = math.huge
   local maxRx = -math.huge
   local preVy = rigidVy
+  local sumDvy = 0
+  local sumDomega = 0
 
   for i = 1, BODY_COUNT do
     local off = (i - 1) * SEGMENT_LENGTH - halfLen
@@ -723,21 +729,29 @@ local function stepRigidBody(dt)
     local bx = rigidCenterX + rx
     local by = rigidCenterY + ry
     local pen = (surfaceYAt(bx) + BODY_RADIUS) - by
+    if pen >= -CONTACT_SLOP then
+      supportCount = supportCount + 1
+      if rx < minRx then minRx = rx end
+      if rx > maxRx then maxRx = rx end
+    end
     if pen > 0 then
       contactCount = contactCount + 1
       if pen > maxPen then maxPen = pen end
-      if rx < minRx then minRx = rx end
-      if rx > maxRx then maxRx = rx end
 
-      -- 刚体局部接触点冲量：只对落地的这一侧施加上推力，自然带出旋转角速度
+      -- 对称计算每个接触点的冲量增量（不边算边改速度，避免 1→4 顺序偏置导致左右乱抖）
       local pointVy = rigidVy + rigidOmega * rx
       if pointVy < 0 then
         local denom = invMass + rx * rx * invInertia
         local jn = -pointVy / denom
-        rigidVy = rigidVy + jn * invMass
-        rigidOmega = rigidOmega + rx * jn * invInertia
+        sumDvy = sumDvy + jn * invMass
+        sumDomega = sumDomega + rx * jn * invInertia
       end
     end
+  end
+
+  if contactCount > 0 then
+    rigidVy = rigidVy + sumDvy / contactCount
+    rigidOmega = rigidOmega + sumDomega / contactCount
   end
 
   local grounded = (contactCount > 0)
@@ -751,25 +765,32 @@ local function stepRigidBody(dt)
     -- 接地水平摩擦
     rigidVx = rigidVx * clamp(1 - 7.0 * dt, 0, 1)
 
-    -- 重心与支撑区间判断：
-    -- 支撑点都在重心右侧 (minRx > 0) → 支撑力臂为正 → 逆时针旋转，左边往下掉
-    -- 支撑点都在重心左侧 (maxRx < 0) → 支撑力臂为负 → 顺时针旋转，右边往下掉
-    -- 重心落在支撑区间内 (minRx <= 0 <= maxRx) → 平衡稳定
+    -- 重心与支撑区间判断（基于带容差的 supportCount）：
+    -- 支撑点都在重心右侧 (minRx > deadzone) → 支撑力臂为正 → 逆时针旋转，左边往下掉
+    -- 支撑点都在重心左侧 (maxRx < -deadzone) → 支撑力臂为负 → 顺时针旋转，右边往下掉
+    -- 重心落在支撑区间内 → 平衡稳定
     local supportRx = 0
-    if minRx > 0.001 then
-      supportRx = minRx
-    elseif maxRx < -0.001 then
-      supportRx = maxRx
+    if supportCount > 0 then
+      if minRx > BALANCE_DEADZONE then
+        supportRx = minRx
+      elseif maxRx < -BALANCE_DEADZONE then
+        supportRx = maxRx
+      end
     end
 
     if supportRx ~= 0 then
       local torque = supportRx * totalMass * g
       rigidOmega = rigidOmega + torque * invInertia * dt
-      rigidOmega = rigidOmega * clamp(1 - 2.2 * dt, 0, 1)
+      rigidOmega = rigidOmega * clamp(1 - 2.4 * dt, 0, 1)
     else
-      -- 两端都有支撑：阻尼稳住
-      rigidOmega = rigidOmega * clamp(1 - 10.0 * dt, 0, 1)
-      if math.abs(rigidOmega) < 0.08 then
+      -- 两端都有支撑：强阻尼稳住，并在接近平躺（腹部/背部着地）时吸附静止消除微抖
+      rigidOmega = rigidOmega * clamp(1 - 14.0 * dt, 0, 1)
+      local sinAbs = math.abs(math.sin(rigidAngle))
+      if sinAbs < 0.09 and math.abs(rigidOmega) < 0.6 and math.abs(rigidVy) < 0.8 then
+        rigidAngle = (math.cos(rigidAngle) >= 0) and 0 or math.pi
+        rigidOmega = 0
+        if rigidVy < 0 then rigidVy = 0 end
+      elseif math.abs(rigidOmega) < 0.08 then
         rigidOmega = 0
       end
     end

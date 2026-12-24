@@ -1,0 +1,200 @@
+<mxfile host="65bd71144e">
+    <diagram id="ui-arch" name="UI 层·架构">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1280" pageHeight="920" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1" value="《画猫》UI 层·架构 —— 容器层级 / 框架模块 / 单向请求与反向事件（沿用 SkiAdventure）" vertex="1">
+                    <mxGeometry height="30" width="960" x="40" y="20" as="geometry"/>
+                </mxCell>
+
+                <!-- Left: Container Hierarchy -->
+                <mxCell id="grpWorld" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#3a6a9a;spacingTop=4;spacingLeft=8;" value="客户端控件容器（WorldRoot）" vertex="1">
+                    <mxGeometry height="740" width="520" x="40" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="board" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;GlobalEventBoard（事件黑板）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;唯一反向通道：level_won / level_failed / skin_changed / tutorial_finished" vertex="1">
+                    <mxGeometry height="70" width="480" x="60" y="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="gameRoot" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;GameRoot（运行时总控 · 后续单独设计）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;关卡复用池 · 猫体物理 · 皮肤表现 · 教程回放 · 暂停/冻结" vertex="1">
+                    <mxGeometry height="75" width="480" x="60" y="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="inputLayer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;InputLayer（画线输入层）&lt;/b&gt; —— 位于 GameRoot 之上、UIRoot 之下" vertex="1">
+                    <mxGeometry height="45" width="480" x="60" y="290" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="grpUI" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontSize=12;fontColor=#2c4f7c;spacingTop=4;spacingLeft=8;" value="UIRoot（UI 根 · 与 GameRoot 同级 · 在 InputLayer 之上）" vertex="1">
+                    <mxGeometry height="435" width="480" x="60" y="355" as="geometry"/>
+                </mxCell>
+                <mxCell id="mask" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UIMask（唯一遮罩）&lt;/b&gt; —— CursorEventArea · 只挡游戏输入，不负责变暗" vertex="1">
+                    <mxGeometry height="45" width="440" x="80" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="loader" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;ScreenLoader（overlay · 兜底加载层）&lt;/b&gt; —— 按需创建 / 结束销毁" vertex="1">
+                    <mxGeometry height="45" width="440" x="80" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="primaryGrp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;primary 主界面宿主（切换销毁旧内容根）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;• ScreenHome（主界面）&lt;br&gt;• ScreenLevelSelect（选关页）&lt;br&gt;• ScreenHUD（游玩中 · 不挡游戏输入）&lt;br&gt;• ScreenResult（过关/失败双状态 · 末关无下一关）&lt;br&gt;• ScreenShop（商城 · 后续接入）&lt;br&gt;• ScreenTutorial（教学页 · 解锁列表）" vertex="1">
+                    <mxGeometry height="145" width="440" x="80" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="modalGrp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;modal 弹窗宿主（hideUnderlying = false · 底层保留可见）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;• ScreenPause（暂停菜单）&lt;br&gt;• ScreenSettings（设置 · 音量滑块）&lt;br&gt;• ScreenExitConfirm（退出确认 · 2 分钟倒计时）&lt;br&gt;• ScreenSkin（共用换肤 · 仅显示已拥有 · 选中立即换上）" vertex="1">
+                    <mxGeometry height="110" width="440" x="80" y="668" as="geometry"/>
+                </mxCell>
+
+                <!-- Right: UIFramework Modules -->
+                <mxCell id="grpFw" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#4b7a36;spacingTop=4;spacingLeft=8;" value="LuaUI / UIFramework（从 SkiAdventure 沿用 + 3 处增量）" vertex="1">
+                    <mxGeometry height="470" width="600" x="620" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="uiRootMod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UIRoot.lua（唯一入口）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;子脚本反向登记 RegisterScreen · 唯一导航入口 Navigate&lt;br&gt;唯一订阅 GlobalEventBoard · 每帧只驱动栈顶 OnUpdate(dt)" vertex="1">
+                    <mxGeometry height="80" width="560" x="640" y="105" as="geometry"/>
+                </mxCell>
+                <mxCell id="navMod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UINavigation.lua（屏幕栈 + 原子转换 + 重入队列）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;replace / push / pop · 局终优先处理 · 遮罩开关&lt;br&gt;&lt;b&gt;★增量&lt;/b&gt;：支持 hideUnderlying = false（弹窗保留底层可见）&lt;br&gt;&lt;b&gt;★增量&lt;/b&gt;：记录 pausedByModal（游玩中开换肤 → 关窗自动 resume）" vertex="1">
+                    <mxGeometry height="95" width="560" x="640" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="bridgeMod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UIGameBridge.lua（单写者服务表）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;唯一写 frozen / paused；对界面屏蔽 GameRoot 句柄&lt;br&gt;startLevel / restartLevel / exitLevel / pause / resume / setSkin / playTutorial" vertex="1">
+                    <mxGeometry height="80" width="560" x="640" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="routerMod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UIButtonRouter.lua + UIState.lua（掩码路由）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;按状态表自动派生位掩码 · 先退订再重订 · raycastTarget 联动&lt;br&gt;非按钮控件（滑块 / 轻提示 / 倒计时）收口在各自 Screen* 脚本内部" vertex="1">
+                    <mxGeometry height="80" width="270" x="640" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="cfgMod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=middle;align=left;fontSize=12;spacing=6;" value="&lt;b&gt;UIConfig.lua（单一配置源）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;模板索引 · kind · blocksGameInput&lt;br&gt;hideUnderlying · Buttons · Controls" vertex="1">
+                    <mxGeometry height="80" width="270" x="930" y="420" as="geometry"/>
+                </mxCell>
+
+                <!-- Bottom Right: Data Flow Legend -->
+                <mxCell id="flowBox" parent="1" style="shape=note;size=18;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;align=left;verticalAlign=top;fontSize=12;spacing=8;" value="&lt;b&gt;三条数据流与硬边界&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;1. 点击链（实线蓝）&lt;/b&gt;：按钮 → UIButtonRouter → Screen* → Navigate(intent) → UIRoot / UINavigation → UIGameBridge → GameRoot&lt;br&gt;&lt;br&gt;&lt;b&gt;2. 反向链（虚线紫 · 唯一例外）&lt;/b&gt;：GameRoot 发布事件 → GlobalEventBoard → UIRoot 唯一订阅 → 局终优先 / 教程结束回教学页&lt;br&gt;&lt;br&gt;&lt;b&gt;3. 性能基线&lt;/b&gt;：稳态 0 写/帧；OnUpdate 只驱动栈顶；数据值变化才写控件文本/显隐&lt;br&gt;&lt;br&gt;&lt;b&gt;4. 沙箱规则&lt;/b&gt;：跨脚本统一用 控件句柄 + Invoke（同步、无 RTT）；不要用裸全局或 GetScriptByPath" vertex="1">
+                    <mxGeometry height="240" width="600" x="620" y="570" as="geometry"/>
+                </mxCell>
+
+                <!-- Edges -->
+                <mxCell id="e1" edge="1" parent="1" source="board" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uiRootMod" value="唯一反向订阅">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="gameRoot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="board" value="Publish">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="bridgeMod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d79b00;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="gameRoot" value="单向调用 / 冻结">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="uiRootMod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="navMod" value="request">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="navMod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d79b00;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bridgeMod" value="动作">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="primaryGrp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="routerMod" value="按钮绑定">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ui-flow" name="UI 流程·导航栈">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1280" pageHeight="920" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1" value="《画猫》UI 流程·导航栈 —— 对应策划流程图（replace / push / pop）" vertex="1">
+                    <mxGeometry height="30" width="900" x="40" y="20" as="geometry"/>
+                </mxCell>
+
+                <!-- Main Menu -->
+                <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2f4f3e;strokeColor=#1d3328;fontColor=#ffffff;verticalAlign=middle;align=center;fontSize=14;fontStyle=1;" value="ScreenHome&#xa;画猫 · 主界面 (primary)" vertex="1">
+                    <mxGeometry height="70" width="260" x="500" y="70" as="geometry"/>
+                </mxCell>
+
+                <!-- Level Mode Group -->
+                <mxCell id="grpLevel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#d79b00;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#9a6b00;spacingTop=6;spacingLeft=8;" value="闯关模式（replace 主流程 + push 弹窗）" vertex="1">
+                    <mxGeometry height="470" width="380" x="40" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="levelSel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ScreenLevelSelect（选关页）&lt;/b&gt;&lt;br&gt;返回 → 主界面" vertex="1">
+                    <mxGeometry height="60" width="280" x="90" y="235" as="geometry"/>
+                </mxCell>
+                <mxCell id="hud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ScreenHUD（游玩中）&lt;/b&gt;&lt;br&gt;不挡游戏输入 · 关内教学&lt;br&gt;可点：暂停 / 更换皮肤" vertex="1">
+                    <mxGeometry height="75" width="280" x="90" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="resWin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ScreenResult (win)&lt;/b&gt;&lt;br&gt;下一关（末关隐藏）→ 游玩中&lt;br&gt;返回 → 选关页" vertex="1">
+                    <mxGeometry height="75" width="165" x="60" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="resFail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="&lt;b&gt;ScreenResult (fail)&lt;/b&gt;&lt;br&gt;重试 → 当前关&lt;br&gt;返回 → 选关页" vertex="1">
+                    <mxGeometry height="75" width="165" x="235" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="pause" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;ScreenPause（暂停弹窗 · modal）&lt;/b&gt;&lt;br&gt;继续(pop+resume) · 重开 · 返回选关页" vertex="1">
+                    <mxGeometry height="60" width="320" x="70" y="575" as="geometry"/>
+                </mxCell>
+
+                <!-- Shop Group -->
+                <mxCell id="grpShop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3faf0;strokeColor=#82b366;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#4b7a36;spacingTop=6;spacingLeft=8;" value="商城（primary）" vertex="1">
+                    <mxGeometry height="320" width="340" x="460" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="shop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ScreenShop（商城页 · 后续接入）&lt;/b&gt;&lt;br&gt;查看猫猫：拥有状态&lt;br&gt;返回 → 主界面" vertex="1">
+                    <mxGeometry height="80" width="280" x="490" y="235" as="geometry"/>
+                </mxCell>
+
+                <!-- Aux Group -->
+                <mxCell id="grpAux" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f6f2;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;fontSize=12;fontColor=#666666;spacingTop=6;spacingLeft=8;" value="辅助入口（均可从主界面进入）" vertex="1">
+                    <mxGeometry height="320" width="380" x="840" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="tut" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;ScreenTutorial（教学页 · primary）&lt;/b&gt;&lt;br&gt;完成指定关段解锁 · 选已解锁 → 回放固定动画&lt;br&gt;播放结束自动回本页 · 返回 → 主界面" vertex="1">
+                    <mxGeometry height="80" width="320" x="870" y="235" as="geometry"/>
+                </mxCell>
+                <mxCell id="settings" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;ScreenSettings（设置弹窗 · modal）&lt;/b&gt;&lt;br&gt;滑块调音量 · 关闭(pop) → 主界面" vertex="1">
+                    <mxGeometry height="65" width="320" x="870" y="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="exitCfm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;ScreenExitConfirm（退出确认 · modal）&lt;/b&gt;&lt;br&gt;取消(pop) · 确认退出 → 2 分钟倒计时离开" vertex="1">
+                    <mxGeometry height="65" width="320" x="870" y="420" as="geometry"/>
+                </mxCell>
+
+                <!-- Shared Skin Modal -->
+                <mxCell id="skin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" value="&lt;b&gt;ScreenSkin（共用换肤弹窗 · modal · hideUnderlying = false）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;仅显示已拥有皮肤 · 点任意皮肤立即换上并关闭回原界面 · 未选关闭保留原皮肤&lt;br&gt;&lt;b&gt;来源语义&lt;/b&gt;：从主界面打开仅 push/pop；从游玩中打开自动 pause，关闭时按 pausedByModal 恢复" vertex="1">
+                    <mxGeometry height="95" width="760" x="460" y="575" as="geometry"/>
+                </mxCell>
+
+                <!-- Legend -->
+                <mxCell id="leg2" parent="1" style="shape=note;size=16;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;align=left;verticalAlign=top;fontSize=12;spacing=8;" value="&lt;b&gt;图例&lt;/b&gt;：绿框 = primary（replace 整屏切换，销毁旧内容根）　｜　蓝框 = modal（push/pop，保留底层画面可见）　｜　紫框 = 共用 modal　｜　红框 = 失败/提示态" vertex="1">
+                    <mxGeometry height="50" width="1180" x="40" y="705" as="geometry"/>
+                </mxCell>
+
+                <!-- Edges -->
+                <mxCell id="f1" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d79b00;strokeWidth=2;endArrow=block;endFill=1;" target="levelSel" value="replace">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;strokeWidth=2;endArrow=block;endFill=1;" target="shop" value="replace">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f3" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;" target="tut" value="replace">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" edge="1" parent="1" source="levelSel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#82b366;strokeWidth=1.5;endArrow=block;endFill=1;" target="hud" value="选关">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f5" edge="1" parent="1" source="hud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" target="resWin" value="level_won">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f6" edge="1" parent="1" source="hud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;" target="resFail" value="level_failed">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="f7" edge="1" parent="1" source="hud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="pause" value="push">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="50" y="372"/>
+                            <mxPoint x="50" y="605"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="f10" edge="1" parent="1" source="hud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" target="skin" value="pause+push">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="435" y="388"/>
+                            <mxPoint x="435" y="622"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="f11" edge="1" parent="1" source="home" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="skin" value="push">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1245" y="105"/>
+                            <mxPoint x="1245" y="622"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
