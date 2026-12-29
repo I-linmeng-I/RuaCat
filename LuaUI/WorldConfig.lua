@@ -18,7 +18,7 @@ M.SlowMotion = {
   recoverDuration = 0.16,
   winScale = 0.1,
   winDuration = 0.2,
-  winShowDuration = 0.6,
+  winShowDuration = 1.5, -- 从碰到终点到进入结算的总秒数，含减速缓动
 }
 
 M.Cat = {
