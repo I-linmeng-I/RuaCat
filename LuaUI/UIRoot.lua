@@ -90,11 +90,18 @@ end
 -- ===== 反向事件（GameRoot / Goal 等通过黑板回调进来） =====
 function OnGameEvent(event, payload)
   if nav == nil then return end
+  -- 结算会冻结本局，忽略同一帧内后续的胜负通知。
+  if (event == 'level_won' or event == 'level_failed') and bb.get('frozen') then return end
   if event == 'level_won' then
-    local cur = bb.get('currentLevel') or 1
+    local cur = bb.get('currentLevel')
     local lvl = UIConfig.GetLevel(cur)
-    local isLast = (lvl ~= nil and lvl.isLast == true)
-    nav.request({ action = 'result', mode = 'win', isLast = isLast })
+    local cleared = bb.get('clearedLevels')
+    -- GetLevel 找不到关卡会返回第一关，只有 ID 匹配时才能按该配置发奖。
+    if lvl.id == cur and not cleared[cur] then
+      bb.set('coins', bb.get('coins') + lvl.coinReward)
+      cleared[cur] = true
+    end
+    nav.request({ action = 'result', mode = 'win', isLast = lvl.isLast })
   elseif event == 'level_failed' then
     nav.request({ action = 'result', mode = 'fail', isLast = false })
   elseif event == 'skin_changed' then

@@ -1,5 +1,5 @@
 -- 单一全局黑板（实例化在 UIRoot 沙箱内，全项目唯一真值）。
--- 持有：已拥有皮肤、当前装备皮肤、已解锁关卡、已解锁教程、当前关卡 ID、局内冻结/暂停、事件订阅。
+-- 持有：皮肤、解锁进度、金币余额、首通记录、当前关卡 ID、局内冻结/暂停、事件订阅。
 -- 注意：因为真机每个 Lua 脚本独立沙箱，其他脚本通过 rootHandle:Invoke('BBGet'/'BBSet'/...) 访问本黑板。
 local M = {}
 
@@ -8,6 +8,8 @@ function M.new()
     ownedSkins = { orange = true, tuxedo = true, sakura = true },
     currentSkin = 'orange',
     unlockedLevels = { [1] = true, [2] = true },
+    coins = 0,
+    clearedLevels = {}, -- [关卡 ID] = true，与金币余额一起存取，独立于解锁状态
     unlockedTutorials = {},
     currentLevel = 1,
     paused = false,
