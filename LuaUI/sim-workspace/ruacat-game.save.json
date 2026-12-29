@@ -10209,7 +10209,7 @@
                 },
                 "children": [],
                 "scriptMappingIds": [
-                  1073744012
+                  1073744020
                 ],
                 "imageSource": "StaticReference",
                 "imageType": null,
@@ -10387,7 +10387,7 @@
                 },
                 "children": [],
                 "scriptMappingIds": [
-                  1073744013
+                  1073744021
                 ],
                 "imageSource": "StaticReference",
                 "imageType": null,
@@ -18294,16 +18294,16 @@
         "guid": 1073744012,
         "path": "Entities/Goal.lua",
         "source": "-- Goal.lua：通关矩形实体。碰猫后经唯一全局黑板发布 level_won。\nlocal rootHandle = nil\nlocal finished = false\n\nfunction OnEntityReady(root, _gameRoot, _levelDef, _ctl)\n  rootHandle = root\n  finished = false\nend\n\nfunction OnCollideEntity(otherKind, _info)\n  if finished or otherKind ~= 'Cat' then return end\n  finished = true\n  if rootHandle ~= nil and rootHandle.Invoke ~= nil then\n    rootHandle:Invoke('BBPublish', 'level_won', {})\n  end\nend\n",
-        "controlId": null,
-        "controlAsset": "server-control-template"
+        "controlId": "l1_goal",
+        "controlAsset": "client-control-template"
       },
       {
         "id": "1073744013",
         "guid": 1073744013,
         "path": "Entities/IronBall.lua",
         "source": "-- IronBall.lua：可滚动、可被猫推动的圆形实体。\n-- 通用重力/碰撞/质心滚动调用 PhysicsLib.lua；质量/摩擦/弹性参数统一读 WorldConfig.lua。\nlocal WC = require('WorldConfig')\nlocal PhysicsLib = require('UIFramework/PhysicsLib')\n\nlocal BALL_CFG = WC.IronBall\nlocal ppu = WC.World.ppu\nlocal groundY = WC.World.groundY\nlocal body = {\n  x = 0, y = 1, vx = 0, vy = 0, angle = 0, omega = 0,\n  r = 0.45,\n  mass = BALL_CFG.mass,\n  gravityScale = BALL_CFG.gravityScale,\n  friction = BALL_CFG.friction,\n  bounce = BALL_CFG.bounce,\n}\n\nlocal function syncView()\n  local ctl = script.object\n  ctl:SetAnchoredPosition(body.x * ppu, groundY + body.y * ppu)\n  ctl:SetLocalRotation(0, 0, body.angle * 180 / math.pi)\nend\n\nfunction OnEntityReady(_root, _gameRoot, _levelDef, ctl)\n  ppu = WC.World.ppu\n  groundY = WC.World.groundY\n  local sx = ctl.anchoredPositionX or 0\n  local sy = ctl.anchoredPositionY or 0\n  local w = ctl.sizeDeltaX or 72\n  body.x = sx / ppu\n  body.y = (sy - groundY) / ppu\n  body.r = (w * 0.5) / ppu\n  body.mass = BALL_CFG.mass\n  body.gravityScale = BALL_CFG.gravityScale\n  body.friction = BALL_CFG.friction\n  body.bounce = BALL_CFG.bounce\n  body.vx, body.vy, body.angle, body.omega = 0, 0, 0, 0\n  syncView()\nend\n\nfunction OnTick(dt, colliders)\n  local hits = PhysicsLib.stepCircleBody(body, dt, colliders or {})\n  if hits ~= nil then\n    OnCollideTerrain(hits[1])\n  end\n  syncView()\nend\n\nfunction OnCollideTerrain(_hitInfo)\n  -- 预留滚动/撞地音效与特效\nend\n\nfunction OnCollideEntity(otherKind, info)\n  if otherKind == 'Cat' and info ~= nil then\n    local maxPush = WC.Cat.maxImpulsePushPerTick or 0.25\n    body.x = body.x + PhysicsLib.clamp(info.dx or 0, -maxPush, maxPush)\n    body.y = body.y + PhysicsLib.clamp(info.dy or 0, -maxPush, maxPush)\n    body.vx = body.vx + PhysicsLib.clamp(info.dvx or 0, -5.0, 5.0)\n    body.vy = body.vy + PhysicsLib.clamp(info.dvy or 0, -5.0, 5.0)\n    body.omega = -body.vx / math.max(0.05, body.r)\n    syncView()\n  end\nend\n\nfunction GetCircleState()\n  return body.x, body.y, body.r, body.vx, body.vy, body.mass\nend\n",
-        "controlId": null,
-        "controlAsset": "server-control-template"
+        "controlId": "l1_ball",
+        "controlAsset": "client-control-template"
       },
       {
         "id": "1073744014",
@@ -18352,6 +18352,22 @@
         "source": "-- 共用换肤弹窗（modal）：主界面与游玩中共用同一宿主。\n-- 点任意已拥有皮肤立即换上并关闭回原界面；直接点关闭保留当前皮肤。\nlocal Router = require('UIFramework/UIButtonRouter')\nlocal UIConfig = require('UIConfig')\n\nlocal rt = { id = 'ScreenSkin', rootHandle = nil, content = nil }\nlocal state = {\n  { button = 'Skin1Button', enabled = true },\n  { button = 'Skin2Button', enabled = true },\n  { button = 'Skin3Button', enabled = true },\n  { button = 'CloseButton', enabled = true },\n}\n\nrt.dispatchClick = function(index)\n  if rt.rootHandle ~= nil then\n    rt.rootHandle:Invoke('OnScreenIntent', rt.id, index)\n  end\nend\n\nfunction OnInit()\n  script.object.parent:GetScripts()[1]:Invoke('RegisterScreen', rt.id, script)\nend\n\nfunction OnOpen(params)\n  rt.rootHandle = params.rootHandle\n  rt.content = params.content\n  Router.apply(rt, rt.content, state)\n  local curSkin = rt.rootHandle and rt.rootHandle:Invoke('BBGet', 'currentSkin') or 'orange'\n  local sk = UIConfig.GetSkin(curSkin)\n  local txt = rt.content:GetChild('CurrentText')\n  if txt ~= nil then\n    pcall(function() txt.text = '当前皮肤: ' .. (sk and sk.name or curSkin) end)\n  end\nend\n\nfunction OnClose()\n  Router.clear(rt)\n  rt.content = nil\nend\n",
         "controlId": "scr_skin",
         "controlAsset": "server-control-template"
+      },
+      {
+        "id": "1073744020",
+        "guid": 1073744020,
+        "path": "Entities/Goal.lua",
+        "source": "-- Goal.lua：通关矩形实体。碰猫后经唯一全局黑板发布 level_won。\nlocal rootHandle = nil\nlocal finished = false\n\nfunction OnEntityReady(root, _gameRoot, _levelDef, _ctl)\n  rootHandle = root\n  finished = false\nend\n\nfunction OnCollideEntity(otherKind, _info)\n  if finished or otherKind ~= 'Cat' then return end\n  finished = true\n  if rootHandle ~= nil and rootHandle.Invoke ~= nil then\n    rootHandle:Invoke('BBPublish', 'level_won', {})\n  end\nend\n",
+        "controlId": "l2_goal",
+        "controlAsset": "client-control-template"
+      },
+      {
+        "id": "1073744021",
+        "guid": 1073744021,
+        "path": "Entities/IronBall.lua",
+        "source": "-- IronBall.lua：可滚动、可被猫推动的圆形实体。\n-- 通用重力/碰撞/质心滚动调用 PhysicsLib.lua；质量/摩擦/弹性参数统一读 WorldConfig.lua。\nlocal WC = require('WorldConfig')\nlocal PhysicsLib = require('UIFramework/PhysicsLib')\n\nlocal BALL_CFG = WC.IronBall\nlocal ppu = WC.World.ppu\nlocal groundY = WC.World.groundY\nlocal body = {\n  x = 0, y = 1, vx = 0, vy = 0, angle = 0, omega = 0,\n  r = 0.45,\n  mass = BALL_CFG.mass,\n  gravityScale = BALL_CFG.gravityScale,\n  friction = BALL_CFG.friction,\n  bounce = BALL_CFG.bounce,\n}\n\nlocal function syncView()\n  local ctl = script.object\n  ctl:SetAnchoredPosition(body.x * ppu, groundY + body.y * ppu)\n  ctl:SetLocalRotation(0, 0, body.angle * 180 / math.pi)\nend\n\nfunction OnEntityReady(_root, _gameRoot, _levelDef, ctl)\n  ppu = WC.World.ppu\n  groundY = WC.World.groundY\n  local sx = ctl.anchoredPositionX or 0\n  local sy = ctl.anchoredPositionY or 0\n  local w = ctl.sizeDeltaX or 72\n  body.x = sx / ppu\n  body.y = (sy - groundY) / ppu\n  body.r = (w * 0.5) / ppu\n  body.mass = BALL_CFG.mass\n  body.gravityScale = BALL_CFG.gravityScale\n  body.friction = BALL_CFG.friction\n  body.bounce = BALL_CFG.bounce\n  body.vx, body.vy, body.angle, body.omega = 0, 0, 0, 0\n  syncView()\nend\n\nfunction OnTick(dt, colliders)\n  local hits = PhysicsLib.stepCircleBody(body, dt, colliders or {})\n  if hits ~= nil then\n    OnCollideTerrain(hits[1])\n  end\n  syncView()\nend\n\nfunction OnCollideTerrain(_hitInfo)\n  -- 预留滚动/撞地音效与特效\nend\n\nfunction OnCollideEntity(otherKind, info)\n  if otherKind == 'Cat' and info ~= nil then\n    local maxPush = WC.Cat.maxImpulsePushPerTick or 0.25\n    body.x = body.x + PhysicsLib.clamp(info.dx or 0, -maxPush, maxPush)\n    body.y = body.y + PhysicsLib.clamp(info.dy or 0, -maxPush, maxPush)\n    body.vx = body.vx + PhysicsLib.clamp(info.dvx or 0, -5.0, 5.0)\n    body.vy = body.vy + PhysicsLib.clamp(info.dvy or 0, -5.0, 5.0)\n    body.omega = -body.vx / math.max(0.05, body.r)\n    syncView()\n  end\nend\n\nfunction GetCircleState()\n  return body.x, body.y, body.r, body.vx, body.vy, body.mass\nend\n",
+        "controlId": "l2_ball",
+        "controlAsset": "client-control-template"
       }
     ]
   }

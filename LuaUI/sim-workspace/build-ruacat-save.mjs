@@ -118,7 +118,7 @@ function containerNode(id, name, opts = {}) {
   })
 }
 
-function imageNode(id, name, { w, h, x = 0, y = 0, color, guid = allocGuid(), giaInfoIndex = allocIdx(), scriptMappingIds = [] }) {
+function imageNode(id, name, { w, h, x = 0, y = 0, color, guid = allocGuid(), giaInfoIndex = allocIdx(), scriptPath }) {
   return makeNode({
     id,
     kind: 'image',
@@ -126,7 +126,7 @@ function imageNode(id, name, { w, h, x = 0, y = 0, color, guid = allocGuid(), gi
     guid,
     giaInfoIndex,
     layout: center(w, h, x, y),
-    scriptMappingIds,
+    scriptMappingIds: scriptPath ? bindScript(scriptPath, id, 'client-control-template') : [],
     fields: {
       imageSource: 'StaticReference',
       imageType: null,
@@ -209,24 +209,28 @@ const scriptPaths = [
   'UIScreens/ScreenSkin.lua'
 ]
 
-const scriptGuidByPath = new Map()
+const FIRST_SCRIPT_GUID = 1073744001
 const scriptEntries = scriptPaths.map((p, idx) => {
-  const guid = 1073744001 + idx
-  scriptGuidByPath.set(p, guid)
+  const guid = FIRST_SCRIPT_GUID + idx
   return {
     id: String(guid),
     guid,
     path: p,
-    source: readFileSync(join(LUA_ROOT, p), 'utf8'),
+    source: readFileSync(join(LUA_ROOT, p), 'utf8').replaceAll('\r\n', '\n'),
     controlId: null,
     controlAsset: 'server-control-template'
   }
 })
-const S = (p) => scriptGuidByPath.get(p)
 
 function bindScript(path, controlId, controlAsset = 'server-control-template') {
-  const entry = scriptEntries.find((e) => e.path === path)
+  let entry = scriptEntries.find((e) => e.path === path)
   if (!entry) throw new Error(`未知脚本: ${path}`)
+  // 模拟器每条映射只挂载一个控件，同一脚本再次挂载时分配独立 GUID。
+  if (entry.controlId !== null) {
+    const guid = FIRST_SCRIPT_GUID + scriptEntries.length
+    entry = { ...entry, id: String(guid), guid }
+    scriptEntries.push(entry)
+  }
   entry.controlId = controlId
   entry.controlAsset = controlAsset
   return [entry.guid]
@@ -330,8 +334,8 @@ const clientTemplates = [
       imageNode('l1_t3', 'TerrainWallL', { w: 60, h: 900, x: -770, y: 0, color: 0xff334155 }),
       imageNode('l1_t4', 'TerrainWallR', { w: 60, h: 900, x: 770, y: 0, color: 0xff334155 }),
       // 实体：挂独立脚本
-      imageNode('l1_goal', 'Goal', { w: 96, h: 110, x: 560, y: -165, color: 0xff22c55e, scriptMappingIds: [S('Entities/Goal.lua')] }),
-      imageNode('l1_ball', 'IronBall1', { w: 64, h: 64, x: 80, y: -160, color: 0xff94a3b8, scriptMappingIds: [S('Entities/IronBall.lua')] })
+      imageNode('l1_goal', 'Goal', { w: 96, h: 110, x: 560, y: -165, color: 0xff22c55e, scriptPath: 'Entities/Goal.lua' }),
+      imageNode('l1_ball', 'IronBall1', { w: 64, h: 64, x: 80, y: -160, color: 0xff94a3b8, scriptPath: 'Entities/IronBall.lua' })
     ]
   }),
 
@@ -345,8 +349,8 @@ const clientTemplates = [
       imageNode('l2_t3', 'TerrainHigh', { w: 320, h: 190, x: 420, y: -125, color: 0xff64748b }),
       imageNode('l2_t4', 'TerrainWallL', { w: 60, h: 900, x: -770, y: 0, color: 0xff334155 }),
       imageNode('l2_t5', 'TerrainWallR', { w: 60, h: 900, x: 770, y: 0, color: 0xff334155 }),
-      imageNode('l2_goal', 'Goal', { w: 96, h: 110, x: 520, y: 25, color: 0xff22c55e, scriptMappingIds: [S('Entities/Goal.lua')] }),
-      imageNode('l2_ball', 'IronBall1', { w: 68, h: 68, x: 350, y: 10, color: 0xff94a3b8, scriptMappingIds: [S('Entities/IronBall.lua')] })
+      imageNode('l2_goal', 'Goal', { w: 96, h: 110, x: 520, y: 25, color: 0xff22c55e, scriptPath: 'Entities/Goal.lua' }),
+      imageNode('l2_ball', 'IronBall1', { w: 68, h: 68, x: 350, y: 10, color: 0xff94a3b8, scriptPath: 'Entities/IronBall.lua' })
     ]
   }),
 
