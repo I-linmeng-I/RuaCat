@@ -99,7 +99,17 @@ end
 -- ===== 反向事件（GameRoot / Goal 等通过黑板回调进来） =====
 function OnGameEvent(event, payload)
   if nav == nil then return end
+  -- 胜利慢动作期间尚未冻结，仍需忽略后续胜负通知。
+  if (event == 'level_won' or event == 'level_failed') and (winElapsed ~= nil or bb.get('frozen')) then return end
   if event == 'level_won' then
+    local cur = bb.get('currentLevel')
+    local lvl = UIConfig.GetLevel(cur)
+    local cleared = bb.get('clearedLevels')
+    -- GetLevel 找不到关卡会返回第一关，只有 ID 匹配时才能按该配置发奖。
+    if lvl.id == cur and not cleared[cur] then
+      bb.set('coins', bb.get('coins') + lvl.coinReward)
+      cleared[cur] = true
+    end
     winElapsed = 0
   elseif event == 'level_failed' then
     nav.request({ action = 'result', mode = 'fail', isLast = false })

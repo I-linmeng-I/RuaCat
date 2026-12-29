@@ -15,9 +15,10 @@ M.Templates = {
 }
 
 -- 关卡定义（UI 层选关 + GameRoot 读取模板 ID）
+-- 策划填写 coinReward（首通金币数，非负整数）。首通记录按 id 保存，关卡调序时保留原 id。
 M.Levels = {
-  { id = 1, name = '第 1 关 · 初试伸长', template = C.Templates.Level1, catStartX = -5.5, catStartY = 0.5, isLast = false },
-  { id = 2, name = '第 2 关 · 滚球跃台', template = C.Templates.Level2, catStartX = -6.0, catStartY = 0.5, isLast = true },
+  { id = 1, name = '第 1 关 · 初试伸长', coinReward = 10, template = C.Templates.Level1, catStartX = -5.5, catStartY = 0.5, isLast = false },
+  { id = 2, name = '第 2 关 · 滚球跃台', coinReward = 20, template = C.Templates.Level2, catStartX = -6.0, catStartY = 0.5, isLast = true },
 }
 
 -- 皮肤定义（颜色为 ARGB 0xAARRGGBB；后期可扩为贴图 ID）
