@@ -10,6 +10,7 @@ function M.new()
     unlockedLevels = { [1] = true, [2] = true },
     unlockedTutorials = {},
     currentLevel = 1,
+    timeScale = 1,
     paused = false,
     frozen = true,
     resultMode = 'win', -- 'win' | 'fail'
