@@ -47,6 +47,18 @@ function M.circleVsAABB(cx, cy, r, box)
   return true, nx, ny, minP + r
 end
 
+-- 收缩结束时只检查支撑，不额外推进刚体。容差覆盖刚好相切的接触点。
+function M.hasGroundSupport(nodes, colliders)
+  for i = 1, #nodes do
+    local node = nodes[i]
+    for j = 1, #colliders do
+      local hit, _, ny = M.circleVsAABB(node.x, node.y, node.r + M.CONTACT_SLOP, colliders[j])
+      if hit and ny > 0.2 then return true end
+    end
+  end
+  return false
+end
+
 -- 圆 vs 圆
 -- 返回：hit, nx, ny, pen（法线由 B 指向 A）
 function M.circleVsCircle(ax, ay, ar, bx, by, br)

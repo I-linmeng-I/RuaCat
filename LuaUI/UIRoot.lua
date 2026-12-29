@@ -1,5 +1,6 @@
 -- UI 根：唯一全局黑板宿主、唯一导航入口、唯一反向事件订阅者。
 local UIConfig = require('UIConfig')
+local SLOW = require('WorldConfig').SlowMotion
 local Blackboard = require('UIFramework/GlobalBlackboard')
 local Nav = require('UIFramework/UINavigation')
 
@@ -22,6 +23,7 @@ local screens = {}
 local blocker = nil
 local bootPending = false
 local pendingOpen = false
+local winElapsed = nil
 local finishBoot
 
 local function getScreen(id)
@@ -71,7 +73,14 @@ function OnUpdate(dt)
     pendingOpen = false
     nav.request({ action = 'home' })
   end
+  -- 胜利已锁定，继续驱动关卡，按未缩放的时间切到结算页。
+  if winElapsed then winElapsed = winElapsed + dt end
   nav.updateTop(dt)
+  if winElapsed and winElapsed >= SLOW.winShowDuration then
+    winElapsed = nil
+    local lvl = UIConfig.GetLevel(bb.get('currentLevel'))
+    nav.request({ action = 'result', mode = 'win', isLast = lvl.isLast })
+  end
 end
 
 -- ===== 全局黑板对外 Invoke 接口（跨沙箱唯一真值读写入口） =====
@@ -90,8 +99,8 @@ end
 -- ===== 反向事件（GameRoot / Goal 等通过黑板回调进来） =====
 function OnGameEvent(event, payload)
   if nav == nil then return end
-  -- 结算会冻结本局，忽略同一帧内后续的胜负通知。
-  if (event == 'level_won' or event == 'level_failed') and bb.get('frozen') then return end
+  -- 胜利慢动作期间尚未冻结，仍需忽略后续胜负通知。
+  if (event == 'level_won' or event == 'level_failed') and (winElapsed ~= nil or bb.get('frozen')) then return end
   if event == 'level_won' then
     local cur = bb.get('currentLevel')
     local lvl = UIConfig.GetLevel(cur)
@@ -101,7 +110,7 @@ function OnGameEvent(event, payload)
       bb.set('coins', bb.get('coins') + lvl.coinReward)
       cleared[cur] = true
     end
-    nav.request({ action = 'result', mode = 'win', isLast = lvl.isLast })
+    winElapsed = 0
   elseif event == 'level_failed' then
     nav.request({ action = 'result', mode = 'fail', isLast = false })
   elseif event == 'skin_changed' then
@@ -114,12 +123,12 @@ end
 
 -- ===== 导航与按钮意图 =====
 function Navigate(request)
-  if nav == nil or request == nil then return end
+  if nav == nil or request == nil or winElapsed then return end
   nav.request(request)
 end
 
 function OnScreenIntent(screenId, index)
-  if nav == nil then return end
+  if nav == nil or winElapsed then return end
   if screenId == 'ScreenHome' then
     if index == 1 then
       nav.request({ action = 'level_select' })

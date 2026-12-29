@@ -12,6 +12,7 @@ function M.new()
     clearedLevels = {}, -- [关卡 ID] = true，与金币余额一起存取，独立于解锁状态
     unlockedTutorials = {},
     currentLevel = 1,
+    timeScale = 1,
     paused = false,
     frozen = true,
     resultMode = 'win', -- 'win' | 'fail'

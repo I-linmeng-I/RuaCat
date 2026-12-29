@@ -11,6 +11,16 @@ M.World = {
   fallLimitY = -6.5,  -- 掉出该高度判失败
 }
 
+-- 缓动和通关展示均按真实秒计时。
+M.SlowMotion = {
+  drawScale = 0.35,
+  drawDuration = 0.12,
+  recoverDuration = 0.16,
+  winScale = 0.1,
+  winDuration = 0.2,
+  winShowDuration = 1.5, -- 从碰到终点到进入结算的总秒数，含减速缓动
+}
+
 M.Cat = {
   bodyCount = 4,
   lowerBodyCount = 2,

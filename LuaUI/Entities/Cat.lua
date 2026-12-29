@@ -455,6 +455,7 @@ function InitCat(levelDef, colliders, skinId)
   rigid.cx = levelDef and levelDef.catStartX or -5.5
   rigid.cy = levelDef and levelDef.catStartY or 0.5
   rigid.vx, rigid.vy, rigid.angle, rigid.omega = 0, 0, 0, 0
+  rigid.grounded = false
   state = STATE_IDLE
   keepDrawLine = false
   drawPtsPx, drawCount = {}, 0
@@ -476,13 +477,20 @@ function ApplySkin(skinId)
 end
 
 function OnDrawDown(ux, uy)
-  if not built then return end
-  if state ~= STATE_IDLE and state ~= STATE_DRAWING then return end
+  if not built or state ~= STATE_IDLE then return false end
   local cx, cy = uiPosToCentered(ux, uy)
   state = STATE_DRAWING
   keepDrawLine = false
   drawPtsPx = { { x = cx, y = cy } }
   drawCount = 1
+  return not rigid.grounded
+end
+
+function CancelDraw()
+  if state ~= STATE_DRAWING then return end
+  state = STATE_IDLE
+  drawPtsPx, drawCount = {}, 0
+  renderCat()
 end
 
 function OnDrawDrag(ux, uy)
@@ -635,6 +643,7 @@ function OnTick(dt, colliders)
       rigid.cx, rigid.cy = sx / BODY_COUNT, sy / BODY_COUNT
       rigid.angle = math.atan(head.y - bodies[1].y, head.x - bodies[1].x)
       rigid.vx, rigid.vy, rigid.omega = 0, 0, 0
+      rigid.grounded = PhysicsLib.hasGroundSupport(bodies, collidersRef)
       rigid.struggleDone = false
       rigid.struggleDir = nil
       rigid.struggleArmed = false
@@ -654,6 +663,7 @@ function OnTick(dt, colliders)
 
   if squashTimer > 0 then squashTimer = math.max(0, squashTimer - dt) end
   renderCat()
+  return rigid.grounded
 end
 
 function OnCollideTerrain(hitInfo)
