@@ -11,6 +11,7 @@ local PhysicsLib = require('UIFramework/PhysicsLib')
 
 local FIXED_DT = WC.World.fixedDt
 local MAX_FRAME_DT = WC.World.maxFrameDt
+local SLOW = WC.SlowMotion
 
 local rootHandle = nil
 local content = nil
@@ -24,7 +25,36 @@ local colliders = {}
 local entityLists = {} -- kind -> { { ctl, handle, kind, box/body }, ... }
 local scanned = false
 local simAccum = 0
-local levelFinished = false
+local won = false
+local airDrawing = false
+local scaleTween = nil
+
+local function easeTimeScale(target, duration)
+  scaleTween = {
+    start = rootHandle:Invoke('BBGet', 'timeScale'),
+    target = target, elapsed = 0, duration = duration,
+  }
+end
+
+local function advanceTimeScale(dt)
+  local tween = scaleTween
+  if not tween then return rootHandle:Invoke('BBGet', 'timeScale') end
+  tween.elapsed = tween.elapsed + dt
+  local t = math.min(tween.elapsed / tween.duration, 1)
+  local scale = PhysicsLib.lerp(tween.start, tween.target, t * t * (3 - 2 * t))
+  if t == 1 then
+    scale = tween.target
+    scaleTween = nil
+  end
+  rootHandle:Invoke('BBSet', 'timeScale', scale)
+  return scale
+end
+
+local function endAirDrawing()
+  if not airDrawing then return end
+  airDrawing = false
+  easeTimeScale(1, SLOW.recoverDuration)
+end
 
 -- 判断控件名所属的事件实体种类
 local function detectEntityKind(name)
@@ -65,7 +95,10 @@ local function clearLevel()
   colliders = {}
   entityLists = {}
   scanned = false
-  levelFinished = false
+  won = false
+  airDrawing = false
+  scaleTween = nil
+  rootHandle:Invoke('BBSet', 'timeScale', 1)
 end
 
 local function scanLevelChildren()
@@ -126,36 +159,34 @@ end
 
 local function bindDrawBoard()
   if drawBoard == nil then return end
-  drawBoard:AddCursorEventListener(Enum.CursorEventType.CursorDown, function(ev)
-    if catHandle ~= nil and rootHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused') then
-      local ux, uy = ev:GetUIPos()
-      catHandle:Invoke('OnDrawDown', ux, uy)
+  local function canDraw()
+    return scanned and not won and catHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused')
+  end
+  local function down(ev)
+    if not canDraw() then return end
+    local ux, uy = ev:GetUIPos()
+    if catHandle:Invoke('OnDrawDown', ux, uy) then
+      airDrawing = true
+      easeTimeScale(SLOW.drawScale, SLOW.drawDuration)
     end
-  end)
-  drawBoard:AddCursorEventListener(Enum.CursorEventType.CursorBeginDrag, function(ev)
-    if catHandle ~= nil and rootHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused') then
-      local ux, uy = ev:GetUIPos()
-      catHandle:Invoke('OnDrawDrag', ux, uy)
-    end
-  end)
-  drawBoard:AddCursorEventListener(Enum.CursorEventType.CursorDrag, function(ev)
-    if catHandle ~= nil and rootHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused') then
-      local ux, uy = ev:GetUIPos()
-      catHandle:Invoke('OnDrawDrag', ux, uy)
-    end
-  end)
-  drawBoard:AddCursorEventListener(Enum.CursorEventType.CursorEndDrag, function(ev)
-    if catHandle ~= nil and rootHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused') then
-      local ux, uy = ev:GetUIPos()
-      catHandle:Invoke('OnDrawUp', ux, uy)
-    end
-  end)
-  drawBoard:AddCursorEventListener(Enum.CursorEventType.CursorUp, function(ev)
-    if catHandle ~= nil and rootHandle ~= nil and not rootHandle:Invoke('BBGet', 'paused') then
-      local ux, uy = ev:GetUIPos()
-      catHandle:Invoke('OnDrawUp', ux, uy)
-    end
-  end)
+  end
+  local function drag(ev)
+    if not canDraw() then return end
+    local ux, uy = ev:GetUIPos()
+    catHandle:Invoke('OnDrawDrag', ux, uy)
+  end
+  local function up(ev)
+    if not canDraw() then return end
+    local ux, uy = ev:GetUIPos()
+    catHandle:Invoke('OnDrawUp', ux, uy)
+    endAirDrawing()
+  end
+  local events = Enum.CursorEventType
+  drawBoard:AddCursorEventListener(events.CursorDown, down)
+  drawBoard:AddCursorEventListener(events.CursorBeginDrag, drag)
+  drawBoard:AddCursorEventListener(events.CursorDrag, drag)
+  drawBoard:AddCursorEventListener(events.CursorEndDrag, up)
+  drawBoard:AddCursorEventListener(events.CursorUp, up)
 end
 
 local function getCatNodes()
@@ -170,7 +201,7 @@ local function dispatchCollisions()
 
   -- 1) Goal ↔ Cat
   local goals = entityLists['Goal']
-  if goals ~= nil and not levelFinished then
+  if goals ~= nil and not won then
     for i = 1, #goals do
       local g = goals[i]
       if g.active and g.box ~= nil then
@@ -178,7 +209,10 @@ local function dispatchCollisions()
           local n = nodes[bi]
           local hit, nx, ny, pen = PhysicsLib.circleVsAABB(n.x, n.y, n.r, g.box)
           if hit then
-            levelFinished = true
+            won = true
+            airDrawing = false
+            catHandle:Invoke('CancelDraw')
+            easeTimeScale(SLOW.winScale, SLOW.winDuration)
             local infoForCat = { kind = 'Goal', nx = nx, ny = ny, pen = pen }
             local infoForGoal = { kind = 'Cat', nx = -nx, ny = -ny, pen = pen }
             if catHandle ~= nil then catHandle:Invoke('OnCollideEntity', 'Goal', infoForCat) end
@@ -239,11 +273,10 @@ local function stepWorld(dt)
     end
   end
 
-  if levelFinished then return end
-
   -- 1) 派发 OnTick(dt) 给 Cat 与所有动态实体
   if catHandle ~= nil then
-    catHandle:Invoke('OnTick', dt, colliders)
+    local grounded = catHandle:Invoke('OnTick', dt, colliders)
+    if grounded then endAirDrawing() end
   end
   local balls = entityLists['IronBall']
   if balls ~= nil then
@@ -257,14 +290,12 @@ local function stepWorld(dt)
 
   -- 2) 对称实体碰撞分发
   dispatchCollisions()
+  if won then return end
 
   -- 3) 掉出屏幕底部 → 失败结算
   local nodes = getCatNodes()
   if type(nodes) == 'table' and nodes[1] ~= nil and nodes[1].y < WC.World.fallLimitY then
-    levelFinished = true
-    if rootHandle ~= nil then
-      rootHandle:Invoke('BBPublish', 'level_failed', { reason = 'fall' })
-    end
+    rootHandle:Invoke('BBPublish', 'level_failed', { reason = 'fall' })
   end
 end
 
@@ -287,7 +318,9 @@ function OnOpen(params)
 end
 
 function OnSuspend()
-  -- modal 弹窗（暂停/换肤）挂起时不销毁关卡，仅靠 UIRoot 停止喂 OnUpdateTick
+  -- 弹窗可能截走抬手事件，取消未完成的笔画。
+  if catHandle ~= nil then catHandle:Invoke('CancelDraw') end
+  endAirDrawing()
 end
 
 function OnResume()
@@ -303,11 +336,12 @@ function OnClose()
 end
 
 function OnUpdateTick(dt)
-  local frameDt = PhysicsLib.clamp(dt or 0, 0, MAX_FRAME_DT)
-  simAccum = simAccum + frameDt
+  -- 保留每秒 60 次的画线和实体刷新节奏，只缩放每步推进的物理时间。
+  local scale = advanceTimeScale(dt)
+  simAccum = simAccum + PhysicsLib.clamp(dt, 0, MAX_FRAME_DT)
   while simAccum >= FIXED_DT do
-    stepWorld(FIXED_DT)
     simAccum = simAccum - FIXED_DT
+    stepWorld(FIXED_DT * scale)
   end
 end
 
